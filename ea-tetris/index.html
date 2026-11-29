@@ -264,7 +264,7 @@ const gravity=()=>750-520*Math.min(1,R.t/R.dur);
 const interval=()=>Math.max(6000,24000-R.debt*1000);
 
 function spawn(it){const type=it.type;let m=SHAPES[type].map(r=>r.slice());if(!caps.design){let k=Math.floor(Math.random()*4);while(k--)m=rotate(m)}
-  cur={type,n:it.n,m,x:Math.floor((COLS-m[0].length)/2),y:0};if(type===8&&R&&R.running)emote('worried',L.z,1200);if(collide(cur.m,cur.x,cur.y))endRound(true)}
+  cur={type,n:it.n,m,x:Math.floor((COLS-m[0].length)/2),y:0};if(type===8&&R&&R.running)emote('worried',L.z,1200,2);if(collide(cur.m,cur.x,cur.y))endRound(true)}
 function next(){spawn(queue.shift());queue.push(drawT());holdUsed=false}
 function clearLines(){let n=0;for(let r=ROWS-1;r>=0;r--){if(grid[r].every(v=>v)){grid.splice(r,1);grid.unshift(Array(COLS).fill(0));n++;r++}}return n}
 function updDebt(){const h=[];for(let c=0;c<COLS;c++){let seen=false;for(let r=0;r<ROWS;r++){if(grid[r][c])seen=true;else if(seen)h.push([r,c])}}R.holes=h;R.debt=h.length}
@@ -274,24 +274,24 @@ const once=k=>{if(R.once[k])return false;R.once[k]=1;return true};
 function lock(){const pd=R.debt;let over=false;eachCell(cur,(X,Y)=>{if(Y<0)over=true;else grid[Y][X]=cur.type});
   if(over){endRound(true);return}
   R.value+=10;const n=clearLines();if(n){R.lines+=n;R.value+=50*n;toast(t('tLine')+(n>1?' ×'+n:''),'good')}
-  updDebt();if(n){emote('happy',L.line);A.beam=performance.now()+600}else if(R.debt-pd>=2)emote('worried',L.hole,1300);next()}
+  updDebt();const dd=R.debt-pd;if(n){emote('happy',L.line,1600,3);A.beam=performance.now()+600}else if(dd>=2)emote('worried',L.hole,1300,2);else if(dd===1)say(L.gap,1);else say(L.fit,1);next()}
 function addLegacy(){if(grid[0].some(v=>v)){endRound(true);return}
   grid.shift();const row=Array(COLS).fill(9);row[Math.floor(Math.random()*COLS)]=0;
   row.lb=R.legacy===0?0:1+Math.floor(Math.random()*(JOKES.en.length-1));grid.push(row);
   if(collide(cur.m,cur.x,cur.y)){cur.y--;if(collide(cur.m,cur.x,cur.y)){endRound(true);return}}
-  R.legacy++;updDebt();emote('worried',L.legacy,1600);const j=JOKES[lang][row.lb];toast(caps.observe?t('tInterest')+' “'+j+'”':j,'bad')}
+  R.legacy++;updDebt();emote('worried',L.legacy,1600,3);const j=JOKES[lang][row.lb];toast(caps.observe?t('tInterest')+' “'+j+'”':j,'bad')}
 function refactor(){if(!R||!R.running||R.paused||R.refLeft<=0||R.freeze>0)return;
   R.refLeft--;R.value=Math.max(0,R.value-50);R.freeze=3000;updDebt();
   const hs=shuffle(R.holes.slice()).slice(0,4);hs.forEach(([r,c])=>grid[r][c]=10);
   R.lines+=clearLines();updDebt();if(collide(cur.m,cur.x,cur.y))cur.y--;
-  toast(t('tRefactor',{n:hs.length}),'good');emote('refactor',L.refactor,3000)}
-function rot(){if(!caps.design){if(once('nr')){toast(t('tNoRot'),'bad');say(L.norot)}return}
+  toast(t('tRefactor',{n:hs.length}),'good');emote('refactor',L.refactor,3000,4)}
+function rot(){if(!caps.design){if(once('nr')){toast(t('tNoRot'),'bad');say(L.norot,2)}return}
   const m=rotate(cur.m);for(const k of [0,-1,1,-2,2])if(!collide(m,cur.x+k,cur.y)){cur.m=m;cur.x+=k;return}}
 function hold(){if(!caps.demand){if(once('nh'))toast(t('tNoHold'),'bad');return}
-  if(holdUsed)return;say(L.hold);const it={type:cur.type,n:cur.n};if(holdItem){const h=holdItem;holdItem=it;spawn(h)}else{holdItem=it;next()}holdUsed=true}
+  if(holdUsed)return;say(L.hold,2);const it={type:cur.type,n:cur.n};if(holdItem){const h=holdItem;holdItem=it;spawn(h)}else{holdItem=it;next()}holdUsed=true}
 function decline(){if(!caps.demand){if(once('nh'))toast(t('tNoHold'),'bad');return}
   if(cur.type!==8){if(once('nd'))toast(t('tDeclineOnly'));return}
-  toast(t('tDecline')+' · '+nm(cur),'good');emote('happy',L.decline,1200);A.flash=performance.now()+500;next()}
+  toast(t('tDecline')+' · '+nm(cur),'good');emote('happy',L.decline,1200,2);A.flash=performance.now()+500;next()}
 
 function act(a){
   if(!R||!R.running){if(a==='start')startRound();return}
@@ -312,9 +312,9 @@ const matchPreset=()=>{const on=CAPS.filter(k=>caps[k]).join();return PRESETS.fi
 function startRound(){
   grid=Array.from({length:ROWS},()=>Array(COLS).fill(0));bag=[];queue=[drawT(),drawT(),drawT()];holdItem=null;
   R={running:true,paused:false,t:0,dur:+$('dur').value*1000,dropAcc:0,intAcc:0,freeze:0,value:0,lines:0,legacy:0,debt:0,holes:[],refLeft:2,changed:false,caps:CAPS.filter(k=>caps[k]),scen:matchPreset(),once:{}};
-  gc('round-start/'+(R.scen>=0?SLUG[R.scen]:'custom'));next();say(fullEA()?L.startFull:R.caps.length?L.start:L.startChaos);overlay='none';renderOverlay();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  A.sayUntil=0;A.until=0;gc('round-start/'+(R.scen>=0?SLUG[R.scen]:'custom'));next();say(fullEA()?L.startFull:R.caps.length?L.start:L.startChaos);overlay='none';renderOverlay();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
-function endRound(col){if(!R||!R.running)return;R.running=false;R.col=col;say(col?L.dead:L.win);R.paused=false;updDebt();
+function endRound(col){if(!R||!R.running)return;R.running=false;R.col=col;A.until=0;say(col?L.dead:L.win,9,4000);R.paused=false;updDebt();
   rounds.push({scen:R.scen,caps:R.caps,changed:R.changed,secs:Math.round(Math.min(R.t,R.dur)/1000),value:R.value,lines:R.lines,debt:R.debt,legacy:R.legacy,col});
   save();gc('round-end/'+(R.scen>=0?SLUG[R.scen]:'custom')+'/'+(col?'collapsed':'survived'));overlay='end';renderOverlay();renderCompare()}
 
@@ -380,8 +380,8 @@ function loop(now){const dt=Math.min(100,now-last);last=now;
   render();renderMinis();hud();drawArch(now);bubbleTick(now);requestAnimationFrame(loop)}
 
 const AC=$('archC'),ax=AC.getContext('2d');
-const A={mood:'idle',until:0,sayUntil:0,beam:0,flash:0};
-const L={line:["Clean!","That's how it's done.","Beautiful integration.","Zero workarounds!"],hole:["We'll fix that later…","That's tomorrow's problem.","Technically, it works."],
+const A={mood:'idle',until:0,sayUntil:0,pri:0,beam:0,flash:0};
+const L={fit:["Nice fit.","Clean landing.","That slots right in.","Exactly where it belongs."],gap:["Small gap. It'll be fine.","Hmm, one little hole.","Close enough… right?"],line:["Clean!","That's how it's done.","Beautiful integration.","Zero workarounds!"],hole:["We'll fix that later…","That's tomorrow's problem.","Technically, it works."],
 legacy:["Who approved this?!","Not now, Mr. CEO…","Interest. Again?!","Why is this on fire?"],z:["Another Z-report…","Is this really custom?","The standard does that!"],
 decline:["Standard fits. Next!","Shield up!"],norot:["No time to design it. Just drop it!"],hold:["Parking that one."],refactor:["Refactoring. Don't talk to me."],
 dead:"…I need a vacation.",win:"Quarter done. Landscape intact!",start:"Let's ship it!",startChaos:"No plan, no suit. What could go wrong?",startFull:"Suit up. Let's do this properly.",
@@ -390,8 +390,8 @@ on:{ppm:"Portfolio goggles on!",target:"Blueprint hologram loaded.",design:"Desi
 const GEAR=[['ppm','Portfolio goggles','see what is coming'],['target','Blueprint hologram','knows where it lands'],['design','Design gauntlet','fires on clean integrations'],['demand','Demand shield','blocks custom Z-dev'],['observe','Observability antenna','detects buried debt'],['fly','Jet boots','unlock with Full EA']];
 const fullEA=()=>CAPS.every(k=>caps[k]);
 function renderGear(){$('gear').innerHTML=GEAR.map(([k,n,d])=>`<li class="${(k==='fly'?fullEA():caps[k])?'on':''}"><i></i><span>${n} <small style="font-weight:400;color:var(--mute)">· ${d}</small></span></li>`).join('')}
-function say(x){const s=Array.isArray(x)?x[Math.floor(Math.random()*x.length)]:x;const b=$('bubble');b.textContent=s;b.classList.remove('quiet');A.sayUntil=performance.now()+2800}
-function emote(m,lines,ms){A.mood=m;A.until=performance.now()+(ms||1600);if(lines)say(lines)}
+function say(x,pri=4,ms){const now=performance.now();if(now<A.sayUntil&&pri<A.pri)return;const s=Array.isArray(x)?x[Math.floor(Math.random()*x.length)]:x;const b=$('bubble');b.textContent=s;b.classList.remove('quiet');A.pri=pri;A.sayUntil=now+(ms||(pri<=1?1600:2600))}
+function emote(m,lines,ms,pri=2){const now=performance.now();if(now<A.until&&pri<A.pri)return;A.mood=m;A.until=now+(ms||1600);if(lines)say(lines,pri)}
 const stackH=()=>{for(let r=0;r<ROWS;r++)if(grid[r].some(v=>v))return ROWS-r;return 0};
 function baseMood(){if(!R||!grid)return 'idle';if(!R.running)return R.col?'dead':'win';const h=stackH();if(h>=15)return 'panic';if(R.debt>=12||h>=11)return 'worried';return 'idle'}
 function bubbleTick(now){if(now<A.sayUntil)return;const bm=baseMood(),b=$('bubble');
