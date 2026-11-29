@@ -242,7 +242,7 @@ const NAMES={
 en:{1:["Data platform migration","Central API gateway","Identity & access platform","Cloud landing zone"],2:["Microsoft 365 Copilot rollout","Workday rollout","New service desk tool","Travel & expense app"],3:["S/4HANA ↔ Salesforce integration","EDI with key supplier","MES ↔ ERP plant integration","E-invoicing interface"],4:["New order-to-cash flow","Plant maintenance app","Warehouse scanning","Procurement approval flow"],5:["Pricing process redesign","Sales configurator","Customer portal","Returns handling"],6:["Group sales dashboard","ESG reporting","Margin analytics","Finance close cockpit"],7:["AI quote assistant","Demand forecasting model","Document AI for invoices","HR chatbot"],8:["Customer-specific Z-report","Custom pricing logic (Z-table)","One-off export for one plant","Special field for one key account"]},};
 const nm=it=>NAMES[lang][it.type][it.n];
 const JOKES={
-en:["Mr. CEO wants something urgently","Quick fix for the audit, due yesterday","Just one small change…","Excel macro is now business-critical","Temporary workaround (since 2014)","Board demo tomorrow!","Can we just add one field?","Vendor patch broke it again","Sales promised it to the customer","Hotfix for the hotfix"],};
+en:["Management wants something urgently","Quick fix for the audit, due yesterday","Just one small change…","Excel macro is now business-critical","Temporary workaround (since 2014)","Board demo tomorrow!","Can we just add one field?","Vendor patch broke it again","Sales promised it to the customer","Hotfix for the hotfix"],};
 const lang='en';
 const t=(k,v)=>{let s=T[lang][k]??T.en[k]??k;if(v)for(const n in v)s=s.replace('{'+n+'}',v[n]);return s};
 const $=id=>document.getElementById(id);
@@ -382,7 +382,7 @@ function loop(now){const dt=Math.min(100,now-last);last=now;
 const AC=$('archC'),ax=AC.getContext('2d');
 const A={mood:'idle',until:0,sayUntil:0,pri:0,beam:0,flash:0};
 const L={fit:["Nice fit.","Clean landing.","That slots right in.","Exactly where it belongs."],gap:["Small gap. It'll be fine.","Hmm, one little hole.","Close enough… right?"],line:["Clean!","That's how it's done.","Beautiful integration.","Zero workarounds!"],hole:["We'll fix that later…","That's tomorrow's problem.","Technically, it works."],
-legacy:["Who approved this?!","Not now, Mr. CEO…","Interest. Again?!","Why is this on fire?"],z:["Another Z-report…","Is this really custom?","The standard does that!"],
+legacy:["Who approved this?!","Not now, management…","Interest. Again?!","Why is this on fire?"],z:["Another Z-report…","Is this really custom?","The standard does that!"],
 decline:["Standard fits. Next!","Shield up!"],norot:["No time to design it. Just drop it!"],hold:["Parking that one."],refactor:["Refactoring. Don't talk to me."],
 dead:"…I need a vacation.",win:"Quarter done. Landscape intact!",start:"Let's ship it!",startChaos:"No plan, no suit. What could go wrong?",startFull:"Suit up. Let's do this properly.",
 preset:["Chaos mode: no plan, no suit.","Portfolio goggles on: I can see what's coming!","Blueprint loaded: I know where it lands.","Design gauntlet online: now I can shape it.","Full EA suit: we fly!"],
