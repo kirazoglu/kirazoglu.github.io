@@ -114,7 +114,11 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px
 b.bad{color:var(--debt)}
 .cmp small{color:var(--mute)}
 .scroll{overflow-x:auto}
-footer{max-width:1240px;margin:0 auto;font-size:13px;color:var(--mute)}
+footer{max-width:1240px;margin:0 auto;font-size:14px;color:var(--mute)}footer a{color:var(--ink)}
+.by{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+.by:hover{border-color:var(--ink)}.by:focus-visible{outline:3px solid var(--clean);outline-offset:2px}
+.by .in{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#0a66c2;color:#fff;font:700 16px/1 Arial,sans-serif}
+.by b{display:block;font-size:15px;line-height:1.2}.by small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
 @media(max-width:1180px){.game{grid-template-columns:minmax(0,210px) auto minmax(0,260px);grid-template-areas:'arch well hud' 'caps caps caps'}}
 @media(max-width:860px){.game{grid-template-columns:auto minmax(0,260px);grid-template-areas:'well hud' 'arch caps'}}
 @media(max-width:640px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:'well' 'arch' 'hud' 'caps'}.cmp table{font-size:13px}}
@@ -123,6 +127,7 @@ footer{max-width:1240px;margin:0 auto;font-size:13px;color:var(--mute)}
 <body>
 <header class="band top">
   <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
+  <a class="by" href="https://www.linkedin.com/in/kirazoglu/" target="_blank" rel="noopener"><span class="in">in</span><span><b>Mehmet Kirazoglu</b><small>pet projects · LinkedIn</small></span></a>
 </header>
 
 <main class="band game">
@@ -206,7 +211,7 @@ footer{max-width:1240px;margin:0 auto;font-size:13px;color:var(--mute)}
     <div class="row"><button id="clearB" type="button" data-i="clear"></button></div>
   </div>
 </section>
-<footer class="band" data-i="foot"></footer>
+<footer class="band"><span data-i="foot"></span> A <b>Mehmet Kirazoglu</b> pet project · <a href="https://www.linkedin.com/in/kirazoglu/" target="_blank" rel="noopener">linkedin.com/in/kirazoglu</a></footer>
 
 <script>
 {
@@ -230,7 +235,7 @@ cmpH:"Round comparison",cmpP:"Each round is logged with the capabilities it had.
 cRound:"#",cScen:"Scenario",cCaps:"Capabilities",cSurv:"Survived",cValue:"Value",cLines:"Clean integrations",cDebt:"Debt",cLegacy:"Legacy rows",cOut:"Outcome",oCollapse:"Collapsed",oSurvived:"Survived",changed:"changed live",clear:"Clear rounds",
 short_ppm:"Portfolio",short_target:"Target",short_design:"Design",short_demand:"Demand",short_observe:"Observability",
 tLine:"Clean integration",tInterest:"Interest due:",tInterestHidden:"Something pushed up from below…",tNoRot:"No architecture design: demand lands as it came",tNoHold:"No demand management: everything gets built",tDecline:"Custom request declined: the standard fits",tDeclineOnly:"Only custom Z-dev requests can be declined",tRefactor:"Refactoring: {n} gaps fixed",
-foot:"Made for an architecture-debt talk. Rounds are stored only in this browser."},};
+foot:"Rounds are stored only in this browser."},};
 
 const NAMES={
 en:{1:["Data platform migration","Central API gateway","Identity & access platform","Cloud landing zone"],2:["Microsoft 365 Copilot rollout","Workday rollout","New service desk tool","Travel & expense app"],3:["S/4HANA ↔ Salesforce integration","EDI with key supplier","MES ↔ ERP plant integration","E-invoicing interface"],4:["New order-to-cash flow","Plant maintenance app","Warehouse scanning","Procurement approval flow"],5:["Pricing process redesign","Sales configurator","Customer portal","Returns handling"],6:["Group sales dashboard","ESG reporting","Margin analytics","Finance close cockpit"],7:["AI quote assistant","Demand forecasting model","Document AI for invoices","HR chatbot"],8:["Customer-specific Z-report","Custom pricing logic (Z-table)","One-off export for one plant","Special field for one key account"]},};
