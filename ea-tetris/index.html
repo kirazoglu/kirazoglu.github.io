@@ -123,11 +123,12 @@ footer{max-width:1240px;margin:0 auto;font-size:14px;color:var(--mute)}footer a{
 @media(max-width:860px){.game{grid-template-columns:auto minmax(0,260px);grid-template-areas:'well hud' 'arch caps'}}
 @media(max-width:640px){.game{grid-template-columns:minmax(0,1fr);grid-template-areas:'well' 'arch' 'hud' 'caps'}.cmp table{font-size:13px}}
 </style>
+<script data-goatcounter="https://kirazoglu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="band top">
   <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
-  <a class="by" href="https://www.linkedin.com/in/kirazoglu/" target="_blank" rel="noopener"><span class="in">in</span><span><b>Mehmet Kirazoglu</b><small>pet projects · LinkedIn</small></span></a>
+  <a class="by" href="https://www.linkedin.com/in/kirazoglu/" data-goatcounter-click="click/linkedin" target="_blank" rel="noopener"><span class="in">in</span><span><b>Mehmet Kirazoglu</b><small>pet projects · LinkedIn</small></span></a>
 </header>
 
 <main class="band game">
@@ -211,7 +212,7 @@ footer{max-width:1240px;margin:0 auto;font-size:14px;color:var(--mute)}footer a{
     <div class="row"><button id="clearB" type="button" data-i="clear"></button></div>
   </div>
 </section>
-<footer class="band"><span data-i="foot"></span> A <b>Mehmet Kirazoglu</b> pet project · <a href="https://www.linkedin.com/in/kirazoglu/" target="_blank" rel="noopener">linkedin.com/in/kirazoglu</a></footer>
+<footer class="band"><span data-i="foot"></span> Visits are counted anonymously and cookie-free with GoatCounter. A <b>Mehmet Kirazoglu</b> pet project · <a href="https://www.linkedin.com/in/kirazoglu/" data-goatcounter-click="click/linkedin" target="_blank" rel="noopener">linkedin.com/in/kirazoglu</a></footer>
 
 <script>
 {
@@ -304,16 +305,18 @@ function act(a){
   else if(a==='decline')decline();
   else if(a==='ref')refactor();
 }
+const SLUG=['chaos','portfolio','target-architecture','architecture-design','full-ea'];
+const gc=(p,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:title||p,event:true})}catch(e){}};
 const matchPreset=()=>{const on=CAPS.filter(k=>caps[k]).join();return PRESETS.findIndex(p=>p.join()===on)};
 
 function startRound(){
   grid=Array.from({length:ROWS},()=>Array(COLS).fill(0));bag=[];queue=[drawT(),drawT(),drawT()];holdItem=null;
   R={running:true,paused:false,t:0,dur:+$('dur').value*1000,dropAcc:0,intAcc:0,freeze:0,value:0,lines:0,legacy:0,debt:0,holes:[],refLeft:2,changed:false,caps:CAPS.filter(k=>caps[k]),scen:matchPreset(),once:{}};
-  next();say(fullEA()?L.startFull:R.caps.length?L.start:L.startChaos);overlay='none';renderOverlay();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  gc('round-start/'+(R.scen>=0?SLUG[R.scen]:'custom'));next();say(fullEA()?L.startFull:R.caps.length?L.start:L.startChaos);overlay='none';renderOverlay();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 }
 function endRound(col){if(!R||!R.running)return;R.running=false;R.col=col;say(col?L.dead:L.win);R.paused=false;updDebt();
   rounds.push({scen:R.scen,caps:R.caps,changed:R.changed,secs:Math.round(Math.min(R.t,R.dur)/1000),value:R.value,lines:R.lines,debt:R.debt,legacy:R.legacy,col});
-  save();overlay='end';renderOverlay();renderCompare()}
+  save();gc('round-end/'+(R.scen>=0?SLUG[R.scen]:'custom')+'/'+(col?'collapsed':'survived'));overlay='end';renderOverlay();renderCompare()}
 
 function cell(ctx,x,y,s,v,alpha){ctx.globalAlpha=alpha||1;const e=Math.max(2,s*.12);
   ctx.fillStyle=COL[v];ctx.fillRect(x+1,y+1,s-2,s-2);
