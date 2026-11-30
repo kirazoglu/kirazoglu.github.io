@@ -70,6 +70,8 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px
 .toast.good{box-shadow:inset 0 0 0 1.5px #3cc4b8}.toast.bad{box-shadow:inset 0 0 0 1.5px #ff4a1c}
 @keyframes pop{0%{opacity:0;transform:translateY(-6px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.toast{animation:none}}
+.roth{font-size:14px;color:var(--mute);min-height:22px;text-align:center;padding:2px 10px;border-radius:999px;transition:background .2s}.roth.lock{color:var(--debt);font-weight:600}.roth.flash{background:color-mix(in srgb,var(--debt) 18%,transparent)}
+.card .ctrl{color:#fff;font-size:15px}.card small{color:#aab0b8;font-size:13px}
 .touch{display:none;gap:8px;flex-wrap:wrap;justify-content:center}.touch button{width:52px;padding:0;font-size:20px}
 @media(hover:none){.touch{display:flex}}
 .minis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
@@ -162,6 +164,7 @@ footer{max-width:1240px;margin:0 auto;font-size:14px;color:var(--mute)}footer a{
       <div id="toasts" aria-live="polite"></div>
       <div id="overlay"></div>
     </div>
+    <div id="rotHint" class="roth"></div>
     <div class="touch">
       <button data-t="left" aria-label="Left">◀</button><button data-t="rot" aria-label="Rotate">⟳</button><button data-t="right" aria-label="Right">▶</button><button data-t="soft" aria-label="Down">▼</button><button data-t="drop" aria-label="Drop">⤓</button><button data-t="hold" aria-label="Hold">H</button>
     </div>
@@ -229,7 +232,7 @@ dur:"Quarter length",start:"Start round",pauseB:"Pause",resume:"Resume",next:"Po
 time:"Time left in quarter",value:"Business value delivered",lines:"Clean integrations",debt:"Architecture debt",interest:"Next interest payment",legacy:"Legacy rows (interest paid)",refactor:"Refactor",refLeft:"{n} left",refHint:"Costs 50 value and 3 seconds; fixes up to 4 buried gaps.",
 keys:"← → move · ↑ rotate · ↓ step down · Space drop · C hold · D decline Z-dev · R refactor · P pause",
 legH:"How to read the board",lgBlock:"Every block = a piece of work: a project, integration or rollout. Its name floats above it.",typH:"Colour = type of demand",ty1:"Platform",ty2:"SaaS rollout",ty3:"Integration",ty4:"Process change",ty5:"Process & customer",ty6:"Reporting & analytics",ty7:"AI & data",ty8:"Custom Z-development",lgMove:"Move and rotate = architecture design",lgDrop:"Drop = engineering: the decision lands and stays",lgLine:"Full row cleared = good architecture & engineering",lgHole:"Buried gap = architecture debt",lgLegacy:"Grey row rising from below = interest on debt: urgent, unplanned work",lgGhost:"Ghost outline = target architecture",lgNext:"Next-block preview = project portfolio management",
-readyH:"Ready for the quarter?",readyP:"Set the capabilities on the left, then start. The round ends when the quarter is over, or when the landscape collapses.",paused:"Paused",pausedP:"A good moment to ask the room what just happened.",
+readyH:"Ready for the quarter?",readyP:"The round ends when the quarter is over, or when the landscape collapses.",ctrl:"← → move · ↑ rotate · ↓ down · Space drop",ctrlTouch:"Use the buttons under the board: ◀ ▶ move · ⟳ rotate · ⤓ drop",lockNote:"Rotation is locked in this scenario: there is no architecture design, so demands land the way they arrive.",tryChaos:"Now try: Chaos",firstTip:"New here? Play Full EA first to learn the controls, then try Chaos.",rotOk:"↑ rotates the block",rotLock:"Rotation locked: no architecture design",paused:"Paused",pausedP:"A good moment to ask the room what just happened.",
 collapse:"System collapse",collapseP:"The stack hit the top. Nothing can change any more: rewrite required.",done:"Quarter survived",doneP:"The landscape made it through. Now look at what it cost.",revealed:"Hidden all along: {n} buried gaps were charging interest.",
 mSurv:"Survived",mValue:"Business value",mLines:"Clean integrations",mDebt:"Debt at end",mLegacy:"Legacy rows",nextScen:"Next",replay:"Replay this setup",
 cmpH:"Round comparison",cmpP:"Each round is logged with the capabilities it had. Play the scenarios in order and let the table make the point.",cmpEmpty:"No rounds yet. Play one and it appears here.",
@@ -285,7 +288,7 @@ function refactor(){if(!R||!R.running||R.paused||R.refLeft<=0||R.freeze>0)return
   const hs=shuffle(R.holes.slice()).slice(0,4);hs.forEach(([r,c])=>grid[r][c]=10);
   R.lines+=clearLines();updDebt();if(collide(cur.m,cur.x,cur.y))cur.y--;
   toast(t('tRefactor',{n:hs.length}),'good');emote('refactor',L.refactor,3000,4)}
-function rot(){if(!caps.design){if(once('nr')){toast(t('tNoRot'),'bad');say(L.norot,2)}return}
+function rot(){if(!caps.design){const now=performance.now();if(!(R.nrAt>now-1500)){R.nrAt=now;toast(t('tNoRot'),'bad');say(L.norot,2)}A.lock=now+500;return}
   const m=rotate(cur.m);for(const k of [0,-1,1,-2,2])if(!collide(m,cur.x+k,cur.y)){cur.m=m;cur.x+=k;return}}
 function hold(){if(!caps.demand){if(once('nh'))toast(t('tNoHold'),'bad');return}
   if(holdUsed)return;say(L.hold,2);const it={type:cur.type,n:cur.n};if(holdItem){const h=holdItem;holdItem=it;spawn(h)}else{holdItem=it;next()}holdUsed=true}
@@ -368,6 +371,7 @@ function hud(){
   else{$('intBar').style.width='0%';$('sInt').textContent=run&&!caps.observe?'?':'—'}
   $('debtStat').classList.toggle('hot',!!show&&R.debt>=8);
   $('refBtn').disabled=!(run&&!R.paused&&R.refLeft>0&&R.freeze<=0);$('refLeft').textContent=t('refLeft',{n:R?R.refLeft:2});
+  const rh=$('rotHint'),lk=!caps.design;if(rh.dataset.l!==String(lk)){rh.dataset.l=lk;rh.textContent=lk?t('rotLock'):t('rotOk');rh.classList.toggle('lock',lk)}rh.classList.toggle('flash',A.lock>performance.now());
   $('startB').disabled=run;$('pauseB').disabled=!run;$('pauseB').textContent=R&&R.paused?t('resume'):t('pauseB')}
 
 let last=performance.now();
@@ -431,12 +435,12 @@ function drawArch(now){
   if(caps.target){ax.globalAlpha=.55+.25*Math.sin(now/250);P(25,2,7,7,'#2aa6c9');P(25,5,7,1,'#bff0ff');P(28,2,1,7,'#bff0ff');P(26,3,1,1,'#bff0ff');ax.globalAlpha=1}
 }
 function renderOverlay(){const o=$('overlay');if(overlay==='none'){o.hidden=true;return}o.hidden=false;let h,p,b,x='';
-  if(overlay==='ready'){h=t('readyH');p=t('readyP');b=`<button class="primary" data-a="start">${t('start')}</button>`}
+  if(overlay==='ready'){const touch=matchMedia('(hover:none)').matches;h=t('readyH');p=`<b class="ctrl">${touch?t('ctrlTouch'):t('ctrl')}</b><br>${t('readyP')}`+(caps.design?'':`<br><span class="rev">${t('lockNote')}</span>`)+(!rounds.length&&scen===4?`<br><small>${t('firstTip')}</small>`:'');b=`<button class="primary" data-a="start">${t('start')}</button>`}
   else if(overlay==='paused'){h=t('paused');p=t('pausedP');b=`<button class="primary" data-a="pause">${t('resume')}</button>`}
   else{const r=rounds[rounds.length-1];h=r.col?t('collapse'):t('done');p=r.col?t('collapseP'):t('doneP');
     x=`<dl><dt>${t('mSurv')}</dt><dd>${r.secs} s</dd><dt>${t('mValue')}</dt><dd>${r.value}</dd><dt>${t('mLines')}</dt><dd>${r.lines}</dd><dt>${t('mDebt')}</dt><dd>${r.debt}</dd><dt>${t('mLegacy')}</dt><dd>${r.legacy}</dd></dl>`+
       (!r.caps.includes('observe')&&r.debt>0?`<p class="rev">${t('revealed',{n:r.debt})}</p>`:'');
-    b=(scen>=0&&scen<4?`<button class="primary" data-a="nextScen">${t('nextScen')}: ${t('s'+(scen+1))}</button>`:'')+`<button data-a="start">${t('replay')}</button>`}
+    b=(scen>=0&&scen<4?`<button class="primary" data-a="nextScen">${t('nextScen')}: ${t('s'+(scen+1))}</button>`:scen===4?`<button class="primary" data-a="tryChaos">${t('tryChaos')}</button>`:'')+`<button data-a="start">${t('replay')}</button>`}
   o.innerHTML=`<div class="card"><h2>${h}</h2><p>${p}</p>${x}<div class="btns">${b}</div></div>`}
 
 function renderCompare(){$('cmpEmpty').hidden=rounds.length>0;$('cmpWrap').hidden=!rounds.length;
@@ -450,13 +454,13 @@ const CAPLIST=[['ppm','ppm','ppmD'],['target','target','targetD'],['design','des
 $('capList').innerHTML=CAPLIST.map(([k,l,d])=>`<label class="cap${k==='custom'?' z':''}"><input type="checkbox" id="cap-${k}"><span class="sw"></span><span><b data-i="${l}"></b><small data-i="${d}"></small></span></label>`).join('');
 $('types').innerHTML=[1,2,3,4,5,6,7,8].map(k=>`<li><span class="sq" style="background:${k===8?'repeating-linear-gradient(135deg,#ff4a1c 0 5px,#ff7a57 5px 8px)':COL[k]}"></span><span data-i="ty${k}"></span></li>`).join('');
 $('scen').innerHTML=PRESETS.map((_,i)=>`<button type="button" data-s="${i}" data-i="s${i}"></button>`).join('');
-function syncCaps(){renderGear();CAPLIST.forEach(([k])=>$('cap-'+k).checked=caps[k]);document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===scen)))}
+function syncCaps(){renderGear();if(overlay==='ready')renderOverlay();CAPLIST.forEach(([k])=>$('cap-'+k).checked=caps[k]);document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===scen)))}
 function setPreset(i){scen=i;CAPS.forEach(k=>caps[k]=PRESETS[i].includes(k));if(R&&R.running)R.changed=true;syncCaps();say(L.preset[i])}
 $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(+b.dataset.s);b.blur()});
 $('capList').addEventListener('change',e=>{const k=e.target.id.replace('cap-','');caps[k]=e.target.checked;if(R&&R.running&&k!=='custom')R.changed=true;if(k!=='custom')say(fullEA()?L.preset[4]:e.target.checked?L.on[k]:L.off);scen=matchPreset();syncCaps();if(R&&R.running)e.target.blur()});
 $('overlay').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='start')startRound();else if(a==='pause')act('pause');
-  else if(a==='nextScen'){setPreset(scen+1);R=null;grid=null;cur=null;holdItem=null;overlay='ready';renderOverlay()}});
+  else if(a==='nextScen'||a==='tryChaos'){setPreset(a==='tryChaos'?0:scen+1);R=null;grid=null;cur=null;holdItem=null;overlay='ready';renderOverlay()}});
 $('startB').addEventListener('click',()=>{if(!(R&&R.running))startRound()});
 $('pauseB').addEventListener('click',e=>{act('pause');e.currentTarget.blur()});
 $('refBtn').addEventListener('click',e=>{refactor();e.currentTarget.blur()});
@@ -471,7 +475,7 @@ addEventListener('blur',()=>{if(R&&R.running&&!R.paused)act('pause')});
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
 document.title=t('title');renderOverlay();renderCompare()}
 
-setPreset(0);applyLang();requestAnimationFrame(loop);
+setPreset(4);applyLang();requestAnimationFrame(loop);
 }
 </script>
 </body>
