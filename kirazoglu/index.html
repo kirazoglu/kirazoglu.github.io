@@ -1,50 +1,586 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kirazoglu &amp; Co. — Yönetim Danışmanlığı</title><meta name="description" content="Sanayi ve aile şirketleri için yönetim danışmanlığı. Yatırım planlaması, operasyonel verimlilik ve kurumsallaşma."><link rel="stylesheet" href="stil.css"><script defer src="app.js"></script></head>
-<body>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirazoglu & Co. — Yönetim Danışmanlığı</title>
+<meta name="claude:search" content="Sanayi ve aile şirketlerine yatırım, operasyon ve kurumsallaşma danışmanlığı sunan bir firmanın tek sayfalık web sitesi. Ziyaretçi bir fabrikanın dört holündeki on dört alanı şematik kat planı üzerinden seçip bugünkü durumla önerilen düzeni sürüklenebilir bir çizgiyle karşılaştırır. Beton grisi ve iş güvenliği sarısıyla, zemin şeridi motifli endüstriyel bir tasarım; danışmanlık sitesi, vaka çalışması, önce-sonra karşılaştırması.">
+<meta name="description" content="Sanayi ve aile şirketlerine yatırım, operasyon ve kurumsallaşma kararlarında danışmanlık. Almanya ve Türkiye deneyimiyle seçenekleri maliyet, süre ve beklenen fayda açısından karşılaştırıyoruz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..700&display=swap" rel="stylesheet">
+<style>
+/* Tasarım: zemin şeridi. Beton zemin, grafit holler, iş güvenliği sarısı. */
+:root{color-scheme:light dark;--y:#ffcc00;--yd:#e0b300;--g:#1b1e21;--g2:#26292d;--steel:#8b9198;--c:light-dark(#e9e7e2,#141618);--c2:light-dark(#f4f3ef,#1d2023);--ink:light-dark(#15171a,#ecebe7);--mute:light-dark(#555b62,#a3a9b0);--line:light-dark(#cfccc5,#33373c);--w:1240px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--c);color:var(--ink);font:16.5px/1.6 Archivo,'Archivo Narrow',system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:78%;line-height:1.04;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,56px)}h3{font-size:24px;font-stretch:85%}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid currentColor;background:none;color:inherit;font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.y{background:var(--y);border-color:var(--y);color:#15171a}.btn.y:hover{background:var(--yd);border-color:var(--yd)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.kick{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--mute);margin-bottom:14px}
+.kick::before{content:"";width:34px;height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 6px,#15171a 6px 12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="bas">
 
-<header id="bas"><div class="wrap head">
-<a class="signature" href="#bas" aria-label="Kirazoglu &amp; Co."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 76" role="img" aria-label="Kirazoglu and Co." fill="#112f2b">
-<path fill="#996c39" d="M66 4v22h-1C62 12 54 5 41 5 25 5 16 19 16 38c0 20 9 33 25 33 14 0 22-8 26-21h1l-1 16c-7 5-17 8-27 8C18 74 3 59 3 38S19 2 41 2c10 0 17 4 21 5z"/>
-<path d="M19 15h22v1c-6 0-7 1-7 6v32c0 5 1 6 7 6v1H19v-1c6 0 7-1 7-6V22c0-5-1-6-7-6zm15 25L51 21q4-5-4-5v-1h18v1q-6 0-11 5L41 35l18 20q4 5 11 5v1H47v-1q7 0 2-6l-12-15-3 4z"/>
-<g transform="translate(93 26)" stroke="#112f2b" stroke-width="2.65" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-<path d="M0 0v24M16 0 0 16M7 9l10 15M28 0v24M41 24V0h8c11 0 11 13 0 13h-8m9 0 8 11M68 24 78 0h1l10 24M72 16h13M100 0h17l-17 24h18"/>
-<ellipse cx="140" cy="12" rx="11.6" ry="12.45"/>
-<path d="M182 3a12.3 12.3 0 1 0 0 18v-8h-8m21-13v24h14M219 0v15c0 12.6 18 12.6 18 0V0"/>
-<path stroke-width="2.2" d="M273 24 260 9c-9-11 11-13 8-4-2 6-14 6-12 15 2 8 13 5 17-8"/>
-<path d="M303 3a12.4 12.4 0 1 0 0 18" transform="translate(-1 0)"/>
-<ellipse cx="324" cy="12" rx="11.6" ry="12.45"/><circle cx="345" cy="22.5" r="2" fill="#112f2b" stroke="none"/>
-</g></svg></a>
-<nav id="menu"><a href="#ornek">Saha çalışması</a><a href="#uzmanlik">Uzmanlıklar</a><a href="#yontem">Yaklaşım</a><a href="#ekip">Ortaklar</a></nav>
-<button class="border" data-open>İletişim</button><button id="hamb" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button></div></header>
-<main><div class="mast"><div class="intro">
-<div class="eyebrow">Yönetim danışmanlığı</div>
-<h1>Yatırımdan önce<br><em>değişimi görün.</em></h1>
-<p>Sanayi ve aile şirketlerine yatırım, operasyon ve kurumsallaşma kararlarında danışmanlık veriyoruz. Almanya ve Türkiye’de edindiğimiz deneyimle seçenekleri maliyet, süre ve beklenen fayda açısından karşılaştırıyoruz.</p>
-<a class="primary" href="#ornek">Örnek çalışmayı inceleyin</a>
-</div><figure><img src="erciyes.png" alt="Erciyes eteklerindeki sanayi bölgesinin temsili görünümü"><figcaption><button id="play" class="watch"><span class="circle"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></span><span>Çalışma filmini izle<small>Fabrika dönüşümü &nbsp; / &nbsp; 01:41</small></span></button></figcaption></figure></div>
-<div class="disciplines"><div class="wrap"><a data-field="0" href="#uzmanlik">Üretim ve yerleşim</a><a data-field="1" href="#uzmanlik">Operasyonel verimlilik</a><a data-field="2" href="#uzmanlik">Kurumsallaşma</a></div></div>
-<section class="wrap" id="ornek">
-<div class="eyebrow">Kayseri &nbsp; / &nbsp; Pencere üretimi</div>
-<div class="row"><h2>Dört holde 14 değişim önerisi</h2><button class="textlink" id="play2">▶ &nbsp; Çalışma filmi</button></div>
-<p class="lead">Çizgiyi sürükleyerek mevcut düzeni ve öneriyi aynı açıdan inceleyin. Diğer alanları listeden seçebilirsiniz.</p>
-<div class="viewer">
-<div class="compare"><img id="old" src="k1.jpg" alt="Mevcut düzen"><img id="future" src="k2.jpg" alt="Öneri"><span>Bugün</span><span>Öneri</span><div id="divider"><b>‹ &nbsp; ›</b></div><input id="range" type="range" min="0" max="100" value="48" aria-label="Önerilen görselin sınırı"></div>
-<aside><div class="controls"><label for="pick">Üretim alanı</label><select id="pick"></select></div><div><h3 id="spot"></h3><div class="cap">Gözlem</div><p id="obs"></p><div class="cap">Öneri</div><p id="idea"></p></div><div class="pair"><button id="back">Önceki</button><span id="counter"></span><button id="next">Sonraki</button></div></aside>
-</div>
-<small class="note">Sol taraf drone çekimi, sağ taraf yapay zekâ ile hazırlanmış bir tasarımdır. Uygulama öncesinde ölçüler, taşıma kapasitesi ve güvenlik koşulları sahada doğrulanır.</small><div class="pilot"><div><div class="eyebrow">İlk karar</div><h3>Yeni raf almalı mıyız?</h3></div><div><p>İlk karedeki profil artıklarını gören ekip, atıl metali raf yapımında değerlendirmeyi önerdi. Böylece ilk toplantıda karşılaştırılacak iki seçenek ortaya çıktı.</p><details><summary>İki seçeneği karşılaştırın</summary><p><strong>Atölyede imalat</strong> Mevcut metalin uygunluğu, işçilik, bağlantı elemanları ve üretimden ayrılacak süre hesaba katılır.</p><p><strong>Hazır raf</strong> Aynı yük kapasitesi için teslimat ve montaj dahil teklif alınır.</p><p>Uygunluğu teknik olarak doğrulanan seçenekler toplam maliyetle karşılaştırılır. Uygulama sonrası aynı parçayı bulma süresi yeniden ölçülür.</p></details></div></div>
+<style>
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--g) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-stretch:80%;font-size:22px;letter-spacing:.01em;white-space:nowrap}
+.logo svg{flex:none}
+.logo small{font-weight:500;font-stretch:100%;font-size:13px;color:#b9bec4;display:block;letter-spacing:0;margin-top:-2px}
+nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:#d7dade;padding:6px 0;border-bottom:2px solid transparent}nav a:hover{color:#fff;border-color:var(--y)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:880px){nav{display:none}header .btn{margin-left:auto}.logo small{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#bas" aria-label="Kirazoglu & Co., başa dön">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#ffcc00"/><path d="M9 8h6v10l9-10h7L21 19l11 13h-7l-10-12v12H9z" fill="#15171a"/></svg>
+      <span>Kirazoglu &amp; Co.<small>Yönetim danışmanlığı</small></span>
+    </a>
+    <nav aria-label="Ana menü"><a href="#saha">Saha çalışması</a><a href="#karar">İlk karar</a><a href="#uzmanlik">Uzmanlık</a><a href="#yontem">Yöntem</a><a href="#ekip">Ortaklar</a></nav>
+    <button class="btn y" type="button" data-open="contact">İletişim</button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--g);color:#fff;min-height:min(88vh,820px);display:grid;overflow:hidden}
+.hero .cmp{position:absolute;inset:0;border:0}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(16,18,20,.92) 0%,rgba(16,18,20,.72) 34%,rgba(16,18,20,0) 62%),linear-gradient(0deg,rgba(16,18,20,.85),rgba(16,18,20,0) 40%)}
+.hero .copy{width:100%;position:relative;z-index:3;align-self:end;padding:120px 0 clamp(40px,7vh,84px);pointer-events:none}
+.hero .copy>*{pointer-events:auto}
+.hero h1{font-size:clamp(46px,7vw,100px);font-stretch:68%;max-width:8em;font-weight:900;line-height:.95}
+.hero h1 span{display:block;color:var(--y)}
+.hero p{max-width:31em;font-size:clamp(17px,1.5vw,19px);color:#dfe2e5;margin:22px 0 30px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
+.hero .note{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:22px;font-size:13px;color:#c6cacf;max-width:300px;text-align:right;pointer-events:none}
+@media(max-width:760px){.hero{min-height:auto}.hero .cmp{position:relative;inset:auto;height:56vw;min-height:240px}.hero .shade{display:none}.hero .copy{padding:28px 0 36px}.hero .note{position:static;text-align:left;padding:0 16px 20px;max-width:none}}
+/* karşılaştırma bileşeni */
+.cmp{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#2b2e31;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .aft{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:var(--y);z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.cmp .knob{position:absolute;top:50%;left:var(--p,50%);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--y);color:#15171a;display:grid;place-items:center;z-index:3;box-shadow:0 6px 24px rgba(0,0,0,.35);border:0;cursor:ew-resize;font:800 18px Archivo,sans-serif}
+.cmp .tag{position:absolute;top:16px;z-index:2;padding:6px 12px;font-weight:700;font-size:14px;background:rgba(21,23,26,.82);color:#fff;transition:opacity .2s}
+.cmp .tag.b{left:16px}.cmp .tag.a{right:16px;background:var(--y);color:#15171a}
+.hero .cmp .tag{top:84px}
+@media(max-width:760px){.hero .cmp .tag{top:14px}}
+</style>
+<section class="hero" aria-label="Giriş">
+  <div class="cmp" id="heroCmp" style="--p:100%">
+    <img src="k25.jpg" alt="Pencere sevkiyat alanının bugünkü hali: kasalar geniş bir alana dağınık yayılmış">
+    <img class="aft" src="k26.jpg" alt="Önerilen düzen: kasalar yükleme sırasına göre sarı çizgili şeritlerde sehpalara dizilmiş">
+    <span class="tag b">Bugün</span><span class="tag a">Öneri</span>
+    <div class="bar"></div><button class="knob" type="button" aria-label="Karşılaştırma çizgisini kaydır">‹›</button>
+  </div>
+  <div class="shade"></div>
+  <div class="wrap copy">
+    <div class="kick" style="color:#c6cacf">Yönetim danışmanlığı · Almanya / Türkiye</div>
+    <h1>Yatırımdan önce <span>değişimi görün.</span></h1>
+    <p>Sanayi ve aile şirketlerine yatırım, operasyon ve kurumsallaşma kararlarında danışmanlık veriyoruz. Almanya ve Türkiye’de edindiğimiz deneyimle seçenekleri maliyet, süre ve beklenen fayda açısından karşılaştırıyoruz.</p>
+    <div class="acts">
+      <a class="btn y" href="#saha">Saha turuna başlayın</a>
+      <button class="btn" type="button" data-open="film"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Çalışma filmi · 01:41</button>
+    </div>
+  </div>
+  <p class="note">Kayseri, pencere üretimi. Çizgiyi sürükleyin: solda bugün, sağda öneri.</p>
 </section>
-<div class="pale"><section class="wrap grid" id="uzmanlik">
-<div><div class="eyebrow">UZMANLIK ALANLARI</div><h2>İşletmenizde ilk neyi değiştirirdiniz?</h2><p class="lead">Her çalışma, yönetimin ve sahadaki ekibin birlikte yanıtlayabileceği somut bir soruyla başlar.</p></div>
-<div id="items">
-<details open><summary>Üretim ve yerleşim</summary><p>Yeni bir hat için gerçekten ek binaya mı ihtiyacınız var? Stokları, makine çevresini ve taşıma yollarını birlikte inceleriz.</p><strong>Teslim</strong><p>Mevcut ve önerilen yerleşim planları, karşılaştırmalı görseller ve ekipman ihtiyaç listesi.</p></details>
-<details><summary>Operasyonel verimlilik</summary><p>Bir sipariş neden sevkiyatı bekliyor? Hazırlık, arama, yükleme ve bekleme sürelerini ayrı ölçeriz. Bir araç grubunda yeni düzeni deneriz.</p><strong>Teslim</strong><p>Süreç haritası, görev dağılımı, pilot bütçesi ve önce–sonra ölçüm tablosu.</p></details>
-<details><summary>Kurumsallaşma</summary><p>İşletme sahibi sahada olmadığında hangi kararlar bekliyor? Örneğin bir kuyumcuda stok farkını kimin inceleyeceğini ve gün sonunda hangi bilginin yönetime gideceğini netleştiririz.</p><strong>Teslim</strong><p>Yetki ve sorumluluk tablosu, örnek yönetim ekranı ve haftalık toplantı düzeni.</p></details>
-</div></section></div>
-<section class="wrap" id="yontem"><div class="eyebrow">YAKLAŞIMIMIZ</div><h2>İlk gözlemden uygulamaya</h2>
-<div class="steps"><article><h3>Saha incelemesi</h3><p>Fotoğraf ve videolardan hareketle darboğazları belirler, ilk gözlemleri ustabaşı ve yönetimle doğrularız.</p></article><article><h3>Maliyet karşılaştırması</h3><p>Mevcut ekipmanı kullanma, içeride üretme ve dışarıdan satın alma seçeneklerini aynı hedef için fiyatlandırırız.</p></article><article><h3>Sonuç ölçümü</h3><p>Tek bir alana sorumlu, tarih ve bütçe atarız. Gerçekleşen maliyet ve ölçülen faydaya göre sıradaki yatırımı seçeriz.</p></article></div>
-</section><div class="pale"><section class="wrap" id="ekip"><div class="eyebrow">Almanya &nbsp; / &nbsp; Türkiye</div><h2>Ortaklarımız</h2><div class="steps"><article><div class="portrait"><img src="p0.jpg" alt="Mehmet Kirazoğlu"></div><div class="cap">Partner</div><h3>Mehmet Kirazoğlu</h3><strong>Kurumsal strateji ve teknoloji</strong><p>Almanya’da kurumsal strateji ve teknoloji alanında çalışan bir bilgisayar mühendisi ve üst düzey profesyonel. Yazılım mühendisliğinde 20 yılı aşkın deneyime sahip. Havacılıkta 13 yıl, üretimde 6 yıl görev aldı. Frankfurt School of Finance &amp; Management’ta Executive MBA programını tamamladı. Şirket sahiplerine teknoloji yatırımlarını önceliklendirme ve getirilerini ölçme konusunda yol gösteriyor.</p><a class="textlink" href="https://de.linkedin.com/in/kirazoglu" target="_blank" rel="noopener">LinkedIn profili</a></article><article><div class="portrait"><img src="p1.jpg" alt="Banu Etli Kirazoğlu"></div><div class="cap">Partner</div><h3>Banu Etli Kirazoğlu</h3><strong>Proje yönetimi ve uygulama</strong><p>ODTÜ mezunu endüstri mühendisi ve PMP sertifikalı proje yöneticisi. İstanbul Fintech Week’te edindiği çok paydaşlı proje deneyimini işletmelerin dönüşüm çalışmalarına taşıyor. Yönetimin aldığı kararları, her ekibin sorumluluğunu, bütçesini ve teslim tarihini bildiği bir uygulama planına dönüştürüyor.</p><a class="textlink" href="https://de.linkedin.com/in/banukirazoglu" target="_blank" rel="noopener">LinkedIn profili</a></article><article><div class="portrait"><img src="p2.jpg" alt="Merve Kirazoğlu"></div><div class="cap">Partner</div><h3>Merve Kirazoğlu</h3><strong>İnsan kaynakları ve saha yönetimi</strong><p>Kayseri sanayisinde insan kaynakları ve idari işler yöneticisi. Garpim, Mywin ve Elbe’deki deneyimiyle yönetimin önceliklerini üretim sahasının koşullarıyla buluşturuyor. Kayseri’deki fabrika çalışmasında ilk adım olarak atıl metalden raf üretme seçeneğini gündeme getirdi.</p><a class="textlink" href="https://tr.linkedin.com/in/merve-kirazo%C4%9Flu-887387275" target="_blank" rel="noopener">LinkedIn profili</a></article></div></section></div></main>
-<footer><div class="wrap"><div class="row"><h2>İlk adımı birlikte belirleyelim.</h2><button class="primary" data-open>İletişime geçin</button></div><div class="row foot"><span>Kirazoglu &amp; Co. &nbsp; / &nbsp; Yönetim Danışmanlığı</span><a href="#bas">Başa dön</a></div></div></footer>
-<dialog id="movie" aria-label="Kayseri çalışması"><button class="close" aria-label="Kapat">×</button><video controls playsinline preload="none" poster="k12.jpg" src="film.mp4"></video></dialog>
-<dialog id="contact"><button class="close" aria-label="Kapat">×</button><div class="eyebrow">ÖN GÖRÜŞME</div><h3>İlk görüşme</h3><p><a href="https://de.linkedin.com/in/kirazoglu" target="_blank" rel="noopener">LinkedIn üzerinden iletişime geçin</a></p><p>Görüşme öncesi aşağıdaki kısa özeti indirip paylaşabilirsiniz. Formdaki bilgiler cihazınızda kalır.</p>
-<form><label>İşletme veya sektör<input name="firma" required maxlength="90" placeholder="Örn. Otomotiv yan sanayisi"></label><label>Önceliğiniz<select name="alan"><option>Üretim ve yerleşim</option><option>Operasyonel verimlilik</option><option>Kurumsallaşma</option></select></label><label>Hangi sorunu çözmek istiyorsunuz?<textarea name="konu" required maxlength="800" rows="3" placeholder="Örn. Bitmiş ürünler sevkiyat kapısında birikiyor."></textarea></label><button class="primary">Görüşme özetini indir</button><p role="status"></p></form></dialog>
-</body></html>
+
+<style>
+.qband{background:var(--y);color:#15171a}
+.qband .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.qband a{display:block;padding:30px 28px 30px 0;text-decoration:none;border-right:2px solid rgba(21,23,26,.18);margin-right:28px}
+.qband a:last-child{border:0;margin:0}
+.qband b{display:block;font-weight:700;font-size:14px;margin-bottom:6px;opacity:.75}
+.qband span{font-weight:800;font-stretch:82%;font-size:clamp(20px,2vw,25px);line-height:1.15}
+.qband a:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:820px){.qband .wrap{grid-template-columns:1fr}.qband a{border-right:0;border-bottom:2px solid rgba(21,23,26,.18);margin:0;padding:22px 0}}
+</style>
+<section class="qband" aria-label="Uzmanlık alanları">
+  <div class="wrap">
+    <a href="#uzmanlik" data-tab="0"><b>Üretim ve yerleşim</b><span>Yeni bir hat için gerçekten ek binaya mı ihtiyacınız var?</span></a>
+    <a href="#uzmanlik" data-tab="1"><b>Operasyonel verimlilik</b><span>Bir sipariş neden sevkiyatı bekliyor?</span></a>
+    <a href="#uzmanlik" data-tab="2"><b>Kurumsallaşma</b><span>İşletme sahibi sahada olmadığında hangi kararlar bekliyor?</span></a>
+  </div>
+</section>
+
+<style>
+.saha{background:var(--g);color:#eef0f2;padding:clamp(64px,9vw,120px) 0}
+.saha .kick{color:#aab0b6}
+.saha .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:34px}
+.saha .head p{max-width:30em;color:#c3c8cd;margin:14px 0 0}
+.tour{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;background:var(--g2)}
+.tour .cmp{aspect-ratio:16/9}
+.info{padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:14px}
+.info .where{font-weight:700;color:var(--y);font-size:15px}
+.info h3{font-size:clamp(28px,2.8vw,36px);font-stretch:76%;color:#fff}
+.info dl{margin:4px 0 0;display:grid;gap:14px}
+.info dt{font-weight:700;font-size:14px;color:#9aa1a8}
+.info dd{margin:2px 0 0;font-size:18px;line-height:1.45;color:#f2f3f4}
+.info dd.pro{padding-left:14px;border-left:4px solid var(--y)}
+.ctrl{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px}
+.ctrl .btn{min-height:44px;padding:0 16px;font-size:15px;border-color:#5a6067;color:#fff}
+.ctrl .btn:hover{border-color:#fff}
+.ctrl .count{font-weight:800;font-stretch:80%;font-size:22px;margin:0 6px;color:#fff;font-variant-numeric:tabular-nums}
+.ctrl .play{margin-left:auto;background:var(--y);border-color:var(--y);color:#15171a}
+.ctrl .play:hover{border-color:var(--yd);background:var(--yd)}
+.prog{height:4px;background:#3a3e43;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--y)}
+@media(max-width:900px){.tour{grid-template-columns:1fr}}
+/* kat planı */
+.plan{margin-top:22px;background:#15171a;padding:18px clamp(12px,2vw,24px) 12px}
+.plan .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#9aa1a8;margin-bottom:8px}
+.plan .sc{overflow-x:auto;scrollbar-width:thin}.plan svg{width:100%;min-width:680px;height:auto;display:block}
+.plan .hall{fill:#24282c;stroke:#3d4248;stroke-width:1.5}
+.plan .hall.on{fill:#2c3135;stroke:#6b7178}
+.plan .hl{fill:#c3c8cd;font:700 15px Archivo,sans-serif}
+.plan .lane{stroke:#ffcc00;stroke-width:2;stroke-dasharray:10 8;opacity:.35}
+.pin{cursor:pointer;outline:none}
+.pin circle{fill:#15171a;stroke:#8b9198;stroke-width:2;transition:fill .2s,stroke .2s}
+.pin text{fill:#e5e7ea;font:800 15px Archivo,sans-serif;font-stretch:80%;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.seen circle{stroke:#ffcc00}
+.pin:hover circle,.pin:focus-visible circle{stroke:#fff;fill:#33383d}
+.pin.on circle{fill:#ffcc00;stroke:#ffcc00}.pin.on text{fill:#15171a}
+.pin .pulse{fill:none;stroke:#ffcc00;stroke-width:2;opacity:0}
+.pin.on .pulse{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{r:17;opacity:.9}100%{r:34;opacity:0}}
+.disc{font-size:13px;color:#9aa1a8;margin:14px 0 0;max-width:62em}
+</style>
+<section class="saha" id="saha" aria-labelledby="sahaT">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kick">Saha çalışması · Kayseri / Pencere üretimi</div>
+        <h2 id="sahaT">Dört holde 14 değişim önerisi</h2>
+        <p>Plandan bir alan seçin ya da turu başlatın. Çizgiyi sürükleyerek aynı açıdan bugünkü düzeni ve öneriyi karşılaştırın.</p>
+      </div>
+      <button class="btn" type="button" data-open="film" style="color:#fff"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Çalışma filmi</button>
+    </div>
+
+    <div class="tour">
+      <div class="cmp" id="tourCmp">
+        <img id="tB" src="k1.jpg" alt="">
+        <img id="tA" class="aft" src="k2.jpg" alt="">
+        <span class="tag b">Bugün</span><span class="tag a">Öneri</span>
+        <div class="bar"></div><button class="knob" type="button" aria-label="Karşılaştırma çizgisini kaydır">‹›</button>
+      </div>
+      <div class="info" aria-live="polite">
+        <div class="where" id="tWhere">Hol 1 · Alan 1</div>
+        <h3 id="tTitle">Profil artıkları</h3>
+        <dl>
+          <div><dt>Gözlem</dt><dd id="tObs"></dd></div>
+          <div><dt>Öneri</dt><dd class="pro" id="tPro"></dd></div>
+        </dl>
+        <div class="ctrl">
+          <button class="btn" type="button" id="tPrev" aria-label="Önceki alan">←</button>
+          <span class="count" id="tCount">1 / 14</span>
+          <button class="btn" type="button" id="tNext" aria-label="Sonraki alan">→</button>
+          <button class="btn play" type="button" id="tPlay">Turu oynat</button>
+        </div>
+      </div>
+    </div>
+    <div class="prog" aria-hidden="true"><i id="tProg"></i></div>
+
+    <div class="plan">
+      <div class="cap"><span>Üretim binası, şematik plan</span><span>Sarı halka: gördüğünüz alanlar</span></div>
+      <div class="sc"><svg id="planSvg" viewBox="0 0 1000 330" role="group" aria-label="Dört holün şematik planı ve 14 alan"></svg></div>
+    </div>
+    <p class="disc">Sol taraf drone çekimi, sağ taraf yapay zekâ ile hazırlanmış bir tasarımdır. Uygulama öncesinde ölçüler, taşıma kapasitesi ve güvenlik koşulları sahada doğrulanır.</p>
+  </div>
+</section>
+
+<style>
+.karar{padding:clamp(64px,9vw,120px) 0;background:var(--c)}
+.karar .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.karar .lead{font-size:19px;margin:18px 0 0;max-width:30em}
+.karar figure{margin:0;position:relative}
+.karar figure img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.karar figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.karar figure .chip{position:absolute;left:14px;bottom:44px;background:var(--y);color:#15171a;font-weight:800;padding:6px 12px;font-size:14px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;margin-top:clamp(36px,5vw,56px);align-items:stretch}
+.opt{background:var(--c2);padding:26px 26px 22px;border-top:6px solid var(--ink);display:flex;flex-direction:column;gap:12px}
+.opt h3{font-size:30px;font-stretch:76%}
+.opt ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.opt li{display:flex;gap:10px;align-items:flex-start}
+.opt li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;background:var(--y);outline:2px solid var(--ink);outline-offset:-1px}
+.vs{display:grid;place-items:center;padding:0 18px;font-weight:900;font-stretch:70%;font-size:34px;color:var(--mute)}
+.verdict{margin-top:0;background:var(--g);color:#eef0f2;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.verdict svg{flex:none}
+.verdict p{margin:0;font-size:18px}
+@media(max-width:860px){.karar .top{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.vs{padding:10px 0}}
+</style>
+<section class="karar" id="karar" aria-labelledby="kararT">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick">İlk karar</div>
+        <h2 id="kararT">Yeni raf almalı mıyız?</h2>
+        <p class="lead">İlk karedeki profil artıklarını gören ekip, atıl metali raf yapımında değerlendirmeyi önerdi. Böylece ilk toplantıda karşılaştırılacak iki seçenek ortaya çıktı.</p>
+      </div>
+      <figure>
+        <img src="k1.jpg" alt="Revir önünde karışık istiflenmiş profil artıkları" loading="lazy">
+        <span class="chip">Alan 1 · Profil artıkları</span>
+        <figcaption>Çıkış noktası: revir önündeki karışık profil istifi.</figcaption>
+      </figure>
+    </div>
+    <div class="opts">
+      <div class="opt">
+        <h3>Atölyede imalat</h3>
+        <ul><li>Mevcut metalin uygunluğu</li><li>İşçilik</li><li>Bağlantı elemanları</li><li>Üretimden ayrılacak süre</li></ul>
+      </div>
+      <div class="vs" aria-hidden="true">ya da</div>
+      <div class="opt">
+        <h3>Hazır raf</h3>
+        <ul><li>Aynı yük kapasitesi</li><li>Teslimat dahil teklif</li><li>Montaj dahil teklif</li></ul>
+      </div>
+    </div>
+    <div class="verdict">
+      <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" fill="#ffcc00"/><path d="M12 40h30M16 40V26m11 14V18m11 22V30" stroke="#15171a" stroke-width="5" stroke-linecap="square"/></svg>
+      <p>Uygunluğu teknik olarak doğrulanan seçenekler toplam maliyetle karşılaştırılır. Uygulama sonrası aynı parçayı bulma süresi yeniden ölçülür.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.uz{background:var(--c2);padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.uz .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:34px}
+.uz .intro p{max-width:28em;margin:0;color:var(--mute);font-size:18px}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:60px;padding:0 22px;background:none;border:0;border-bottom:6px solid transparent;margin-bottom:-2px;font:800 clamp(18px,1.8vw,22px) Archivo,sans-serif;font-stretch:80%;color:var(--mute);cursor:pointer;text-align:left}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--y)}
+.pane{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);padding-top:38px;align-items:center}
+.pane[hidden]{display:none}
+.pane .q{font-size:clamp(26px,3vw,38px);font-weight:800;font-stretch:78%;line-height:1.1;margin:0 0 16px}
+.pane p{margin:0 0 20px;font-size:18px;color:var(--mute)}
+.del{background:var(--c);padding:20px 22px;border-left:6px solid var(--y)}
+.del b{display:block;font-size:14px;margin-bottom:8px}
+.del ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.pane .art{aspect-ratio:4/3;background:var(--g);display:grid;place-items:center;overflow:hidden}
+.pane .art svg{width:86%;height:auto}
+@media(max-width:820px){.pane{grid-template-columns:1fr}.pane .art{order:-1;aspect-ratio:16/9}}
+</style>
+<section class="uz" id="uzmanlik" aria-labelledby="uzT">
+  <div class="wrap">
+    <div class="intro">
+      <div><div class="kick">Uzmanlık alanları</div><h2 id="uzT">İşletmenizde ilk neyi değiştirirdiniz?</h2></div>
+      <p>Her çalışma, yönetimin ve sahadaki ekibin birlikte yanıtlayabileceği somut bir soruyla başlar.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Uzmanlık alanları">
+      <button role="tab" id="tb0" aria-controls="pn0" aria-selected="true">Üretim ve yerleşim</button>
+      <button role="tab" id="tb1" aria-controls="pn1" aria-selected="false" tabindex="-1">Operasyonel verimlilik</button>
+      <button role="tab" id="tb2" aria-controls="pn2" aria-selected="false" tabindex="-1">Kurumsallaşma</button>
+    </div>
+    <div class="pane" role="tabpanel" id="pn0" aria-labelledby="tb0">
+      <div>
+        <p class="q">Yeni bir hat için gerçekten ek binaya mı ihtiyacınız var?</p>
+        <p>Stokları, makine çevresini ve taşıma yollarını birlikte inceleriz.</p>
+        <div class="del"><b>Teslim</b><ul><li>Mevcut ve önerilen yerleşim planları</li><li>Karşılaştırmalı görseller</li><li>Ekipman ihtiyaç listesi</li></ul></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 320 220"><g fill="none" stroke="#5d646b" stroke-width="2"><rect x="10" y="10" width="300" height="200"/><path d="M10 110h300M160 10v200"/></g><g fill="#3a3f45"><rect x="26" y="26" width="52" height="26"/><rect x="90" y="30" width="40" height="40"/><rect x="186" y="28" width="104" height="18"/><rect x="186" y="56" width="104" height="18"/><rect x="26" y="128" width="110" height="16"/><rect x="26" y="152" width="110" height="16"/><rect x="186" y="128" width="46" height="62"/></g><rect x="244" y="128" width="50" height="62" fill="#ffcc00"/><path d="M20 98H300" stroke="#ffcc00" stroke-width="3" stroke-dasharray="12 8"/><text x="269" y="163" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#15171a">YER</text></svg>
+      </div>
+    </div>
+    <div class="pane" role="tabpanel" id="pn1" aria-labelledby="tb1" hidden>
+      <div>
+        <p class="q">Bir sipariş neden sevkiyatı bekliyor?</p>
+        <p>Hazırlık, arama, yükleme ve bekleme sürelerini ayrı ölçeriz. Bir araç grubunda yeni düzeni deneriz.</p>
+        <div class="del"><b>Teslim</b><ul><li>Süreç haritası</li><li>Görev dağılımı</li><li>Pilot bütçesi</li><li>Önce–sonra ölçüm tablosu</li></ul></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 320 220" font-family="Archivo,sans-serif" font-weight="700" font-size="13"><g fill="#c3c8cd"><text x="18" y="50">Hazırlık</text><text x="18" y="96">Arama</text><text x="18" y="142">Yükleme</text><text x="18" y="188">Bekleme</text></g><g fill="#3a3f45"><rect x="100" y="36" width="120" height="20"/><rect x="100" y="82" width="180" height="20"/><rect x="100" y="128" width="90" height="20"/><rect x="100" y="174" width="150" height="20"/></g><rect x="100" y="82" width="180" height="20" fill="#ffcc00"/><text x="270" y="97" text-anchor="end" fill="#15171a" font-weight="800">?</text></svg>
+      </div>
+    </div>
+    <div class="pane" role="tabpanel" id="pn2" aria-labelledby="tb2" hidden>
+      <div>
+        <p class="q">İşletme sahibi sahada olmadığında hangi kararlar bekliyor?</p>
+        <p>Örneğin bir kuyumcuda stok farkını kimin inceleyeceğini ve gün sonunda hangi bilginin yönetime gideceğini netleştiririz.</p>
+        <div class="del"><b>Teslim</b><ul><li>Yetki ve sorumluluk tablosu</li><li>Örnek yönetim ekranı</li><li>Haftalık toplantı düzeni</li></ul></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 320 220"><g stroke="#5d646b" stroke-width="2" fill="none"><path d="M160 54v30M60 84h200M60 84v30M160 84v30M260 84v30M60 144v24M260 144v24"/></g><rect x="110" y="22" width="100" height="32" fill="#ffcc00"/><g fill="#3a3f45"><rect x="20" y="114" width="80" height="30"/><rect x="120" y="114" width="80" height="30"/><rect x="220" y="114" width="80" height="30"/><rect x="20" y="168" width="80" height="30"/><rect x="220" y="168" width="80" height="30"/></g><g fill="#ffcc00"><circle cx="90" cy="129" r="5"/><circle cx="290" cy="183" r="5"/></g></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.yon{background:var(--g);color:#eef0f2;padding:clamp(64px,9vw,120px) 0;overflow:hidden}
+.yon .kick{color:#aab0b6}
+.track{position:relative;margin-top:50px}
+.track svg.road{position:absolute;left:0;right:0;top:34px;width:100%;height:60px;overflow:visible}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.step{padding-top:112px}
+.step .dot{position:absolute;top:44px;width:40px;height:40px;background:var(--g);border:4px solid #5a6067;border-radius:50%;transition:border-color .3s,background .3s}
+.step.lit .dot{border-color:var(--y);background:var(--y)}
+.step h3{font-size:30px;font-stretch:76%;color:#fff;margin-bottom:10px}
+.step p{margin:0;color:#c3c8cd;font-size:17.5px}
+#fork{position:absolute;top:0;left:0;width:86px;height:64px;transform:translateX(0);will-change:transform}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.track svg.road,#fork{display:none}.step{padding:0 0 0 64px;position:relative}.step .dot{top:2px;left:0}.steps{gap:30px}}
+</style>
+<section class="yon" id="yontem" aria-labelledby="yonT">
+  <div class="wrap">
+    <div class="kick">Yaklaşımımız</div>
+    <h2 id="yonT">İlk gözlemden uygulamaya</h2>
+    <div class="track" id="track">
+      <svg class="road" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H1000" stroke="#3a3e43" stroke-width="16"/><path id="roadLit" d="M0 30H1000" stroke="#ffcc00" stroke-width="4" stroke-dasharray="22 14" pathLength="1000" style="stroke-dashoffset:0;clip-path:inset(0 100% 0 0)"/></svg>
+      <svg id="fork" viewBox="0 0 86 64" aria-hidden="true"><rect x="8" y="18" width="40" height="26" fill="#ffcc00"/><rect x="14" y="6" width="26" height="16" fill="none" stroke="#ffcc00" stroke-width="3"/><rect x="48" y="4" width="5" height="44" fill="#c3c8cd"/><rect x="53" y="40" width="30" height="5" fill="#c3c8cd"/><rect x="56" y="22" width="22" height="18" fill="#c27a2c"/><circle cx="18" cy="50" r="8" fill="#15171a" stroke="#8b9198" stroke-width="3"/><circle cx="42" cy="50" r="8" fill="#15171a" stroke="#8b9198" stroke-width="3"/></svg>
+      <div class="steps">
+        <article class="step"><span class="dot"></span><h3>Saha incelemesi</h3><p>Fotoğraf ve videolardan hareketle darboğazları belirler, ilk gözlemleri ustabaşı ve yönetimle doğrularız.</p></article>
+        <article class="step"><span class="dot"></span><h3>Maliyet karşılaştırması</h3><p>Mevcut ekipmanı kullanma, içeride üretme ve dışarıdan satın alma seçeneklerini aynı hedef için fiyatlandırırız.</p></article>
+        <article class="step"><span class="dot"></span><h3>Sonuç ölçümü</h3><p>Tek bir alana sorumlu, tarih ve bütçe atarız. Gerçekleşen maliyet ve ölçülen faydaya göre sıradaki yatırımı seçeriz.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ekip{position:relative;color:#fff;background:#0e1420;padding:clamp(64px,9vw,120px) 0;overflow:hidden}
+.ekip .bg{position:absolute;inset:0;background:url(erciyes.png) center 40%/cover;opacity:.55}
+.ekip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,22,.65),rgba(10,14,22,.35) 40%,rgba(10,14,22,.92) 78%)}
+.ekip .wrap{position:relative;z-index:2}
+.ekip .kick{color:#c9cfd8}
+.ekip .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
+.arc{width:min(100%,460px);height:auto}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(70px,11vw,170px)}
+.card{background:rgba(20,24,30,.78);backdrop-filter:blur(8px);border-top:6px solid var(--y);padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .ph{display:flex;align-items:center;gap:16px}
+.card img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--y)}
+.card .loc{font-size:13px;font-weight:700;color:var(--y)}
+.card h3{font-size:26px;font-stretch:78%}
+.card strong{font-size:15px;color:#dfe3e8}
+.card p{margin:0;font-size:15.5px;color:#c5cbd3;line-height:1.55}
+.card a{margin-top:auto;font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--y);align-self:flex-start;padding-bottom:2px}
+@media(max-width:900px){.people{grid-template-columns:1fr;margin-top:48px}}
+</style>
+<section class="ekip" id="ekip" aria-labelledby="ekipT">
+  <div class="bg" role="img" aria-label="Erciyes eteklerindeki sanayi bölgesinin temsili görünümü"></div>
+  <div class="wrap">
+    <div class="row">
+      <div><div class="kick">Almanya / Türkiye</div><h2 id="ekipT">Ortaklarımız</h2></div>
+      <svg class="arc" viewBox="0 0 460 120" aria-label="Almanya ile Kayseri arasında çalışan ekip">
+        <path d="M40 92 Q230 -10 420 92" fill="none" stroke="#ffcc00" stroke-width="3" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+        <circle cx="40" cy="92" r="8" fill="#ffcc00"/><circle cx="420" cy="92" r="8" fill="#ffcc00"/>
+        <text x="40" y="116" fill="#fff" font-family="Archivo,sans-serif" font-weight="700" font-size="15" text-anchor="middle">Almanya</text>
+        <text x="420" y="116" fill="#fff" font-family="Archivo,sans-serif" font-weight="700" font-size="15" text-anchor="middle">Kayseri</text>
+      </svg>
+    </div>
+    <div class="people">
+      <article class="card">
+        <div class="ph"><img src="p0.jpg" alt="Mehmet Kirazoğlu"><div><div class="loc">Partner · Almanya</div><h3>Mehmet Kirazoğlu</h3></div></div>
+        <strong>Kurumsal strateji ve teknoloji</strong>
+        <p>Almanya’da kurumsal strateji ve teknoloji alanında çalışan bir bilgisayar mühendisi ve üst düzey profesyonel. Yazılım mühendisliğinde 20 yılı aşkın deneyime sahip. Havacılıkta 13 yıl, üretimde 6 yıl görev aldı. Frankfurt School of Finance &amp; Management’ta Executive MBA programını tamamladı. Şirket sahiplerine teknoloji yatırımlarını önceliklendirme ve getirilerini ölçme konusunda yol gösteriyor.</p>
+        <a href="https://de.linkedin.com/in/kirazoglu">LinkedIn profili</a>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="p1.jpg" alt="Banu Etli Kirazoğlu"><div><div class="loc">Partner</div><h3>Banu Etli Kirazoğlu</h3></div></div>
+        <strong>Proje yönetimi ve uygulama</strong>
+        <p>ODTÜ mezunu endüstri mühendisi ve PMP sertifikalı proje yöneticisi. İstanbul Fintech Week’te edindiği çok paydaşlı proje deneyimini işletmelerin dönüşüm çalışmalarına taşıyor. Yönetimin aldığı kararları, her ekibin sorumluluğunu, bütçesini ve teslim tarihini bildiği bir uygulama planına dönüştürüyor.</p>
+        <a href="https://de.linkedin.com/in/banukirazoglu">LinkedIn profili</a>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="p2.jpg" alt="Merve Kirazoğlu"><div><div class="loc">Partner · Kayseri</div><h3>Merve Kirazoğlu</h3></div></div>
+        <strong>İnsan kaynakları ve saha yönetimi</strong>
+        <p>Kayseri sanayisinde insan kaynakları ve idari işler yöneticisi. Garpim, Mywin ve Elbe’deki deneyimiyle yönetimin önceliklerini üretim sahasının koşullarıyla buluşturuyor. Kayseri’deki fabrika çalışmasında ilk adım olarak atıl metalden raf üretme seçeneğini gündeme getirdi.</p>
+        <a href="https://tr.linkedin.com/in/merve-kirazo%C4%9Flu-887387275">LinkedIn profili</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--y);color:#15171a;padding:clamp(56px,7vw,96px) 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,#15171a 0 14px,var(--y) 14px 28px)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta h2{font-size:clamp(38px,5.4vw,68px);font-stretch:72%;font-weight:900;max-width:10em}
+.cta .btn{background:#15171a;color:#fff;border-color:#15171a;min-height:56px;padding:0 28px;font-size:17px}
+.cta .btn:hover{background:#000}
+footer{background:var(--g);color:#aab0b6;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:22px}
+footer a{color:#fff;font-weight:700}
+</style>
+<section class="cta" aria-labelledby="ctaT">
+  <div class="wrap">
+    <h2 id="ctaT">İlk adımı birlikte belirleyelim.</h2>
+    <button class="btn" type="button" data-open="contact">İletişime geçin</button>
+  </div>
+</section>
+<footer><div class="wrap"><span>Kirazoglu &amp; Co. · Yönetim danışmanlığı · Almanya / Türkiye</span><a href="#bas">Başa dön ↑</a></div></footer>
+
+<style>
+dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;background:var(--c2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,12,14,.72);backdrop-filter:blur(3px)}
+dialog .in{padding:30px clamp(20px,4vw,34px) 28px;border-top:10px solid var(--y);position:relative}
+dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:var(--g);color:#fff;font-size:22px;cursor:pointer}
+dialog h3{font-size:34px;font-stretch:76%;margin:0 0 8px}
+dialog p{margin:0 0 16px;color:var(--mute)}
+dialog label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+dialog input,dialog select,dialog textarea{width:100%;font:16px Archivo,sans-serif;padding:12px;border:2px solid var(--line);background:var(--c);color:var(--ink);border-radius:0}
+dialog textarea{min-height:110px;resize:vertical}
+dialog .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+dialog .acts .btn{min-height:46px}
+dialog .ok{min-height:22px;margin-top:10px;font-weight:700;font-size:14px}
+dialog.film{max-width:min(1100px,calc(100vw - 24px));background:#000}
+dialog.film .in{padding:0;border:0}
+dialog.film video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+dialog.film .fb{display:none;padding:60px 30px;color:#fff;text-align:center}
+dialog.film.err video{display:none}dialog.film.err .fb{display:block}
+dialog.film .x{z-index:2}
+</style>
+<dialog id="contact" aria-labelledby="cT">
+  <div class="in">
+    <button class="x" type="button" data-close aria-label="Kapat">×</button>
+    <h3 id="cT">İlk görüşme</h3>
+    <p>Görüşmeden önce kısa bir özet hazırlayıp paylaşabilirsiniz. Formdaki bilgiler cihazınızda kalır, hiçbir yere gönderilmez.</p>
+    <form id="cForm">
+      <label for="fSec">İşletme veya sektör</label>
+      <input id="fSec" name="sektor" placeholder="Örn. Otomotiv yan sanayisi">
+      <label for="fPri">Önceliğiniz</label>
+      <select id="fPri" name="oncelik"><option>Üretim ve yerleşim</option><option>Operasyonel verimlilik</option><option>Kurumsallaşma</option></select>
+      <label for="fIss">Hangi sorunu çözmek istiyorsunuz?</label>
+      <textarea id="fIss" name="sorun" placeholder="Örn. Bitmiş ürünler sevkiyat kapısında birikiyor."></textarea>
+      <div class="acts">
+        <button class="btn y" type="submit">Özeti kopyala</button>
+        <button class="btn" type="button" id="fDl">İndir (.txt)</button>
+        <a class="btn" href="https://de.linkedin.com/in/kirazoglu">LinkedIn’den yazın</a>
+      </div>
+      <div class="ok" id="fOk" role="status"></div>
+    </form>
+  </div>
+</dialog>
+<dialog id="film" class="film" aria-label="Çalışma filmi">
+  <div class="in">
+    <button class="x" type="button" data-close aria-label="Kapat">×</button>
+    <video id="vid" src="film.mp4" controls playsinline preload="none"></video>
+    <div class="fb">Film şu anda yüklenemedi. Sitenin yayındaki sürümünde oynatılır.</div>
+  </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- karşılaştırma bileşeni ---------- */
+function makeCmp(el){
+  let p=parseFloat(el.style.getPropertyValue('--p'))||50,anim=0;
+  const set=v=>{p=Math.max(0,Math.min(100,v));el.style.setProperty('--p',p+'%');el.querySelector('.knob').setAttribute('aria-valuenow',Math.round(p))};
+  const at=e=>{const r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+  let drag=false;
+  el.addEventListener('pointerdown',e=>{drag=true;stop();el.setPointerCapture(e.pointerId);at(e);el.dispatchEvent(new Event('touched'))});
+  el.addEventListener('pointermove',e=>{if(drag)at(e)});
+  el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointercancel',()=>drag=false);
+  const k=el.querySelector('.knob');k.setAttribute('role','slider');k.setAttribute('aria-valuemin','0');k.setAttribute('aria-valuemax','100');
+  k.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d!=null){e.preventDefault();stop();set(p+d);el.dispatchEvent(new Event('touched'))}});
+  function stop(){cancelAnimationFrame(anim);anim=0}
+  function to(target,ms,done){stop();if(RM){set(target);done&&done();return}const a=p,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;set(a+(target-a)*e);if(k<1)anim=requestAnimationFrame(f);else{anim=0;done&&done()}};anim=requestAnimationFrame(f)}
+  set(p);
+  return{set,to,stop,get p(){return p}};
+}
+
+/* ---------- giriş: kendiliğinden süpürme ---------- */
+const hero=makeCmp($('#heroCmp'));let heroTouched=false;
+$('#heroCmp').addEventListener('touched',()=>heroTouched=true);
+setTimeout(()=>{if(!heroTouched)hero.to(8,2200,()=>setTimeout(()=>{if(!heroTouched)hero.to(innerWidth>760?76:50,1400)},700))},900);
+
+/* ---------- saha turu ---------- */
+const A=[
+ [1,'Profil artıkları','Revir önündeki profiller karışık istiflenmiş.','Kullanılabilir parçaları ayır, kısa parçaları boylarına göre topla.'],
+ [1,'Merdiven ve iskele montajı','Montaj ile geçiş alanı iç içe.','Masaların sınırlarını belirle, orta geçişi açık tut.'],
+ [1,'Panjur, cam balkon ve sineklik','Malzemeler masaların çevresine yayılıyor.','Parçaları tezgâh yanında kutulara, uzun profilleri rafa al.'],
+ [2,'Mal kabul ve granül deposu','Arka kapı önünde otomobil ve granül torbaları var.','Kapı önünü boşalt, torbalar için palet yerlerini işaretle.'],
+ [2,'Destek sacı üretimi','Rulolar ve hammadde aynı geçişi paylaşıyor.','Ruloları beşiklere al, granül stokunu ayrı sırada tut.'],
+ [2,'Uzun profil deposu','Zemindeki paketler geçişi daraltıyor.','Profilleri konsol raflara taşı, manevra alanını açık bırak.'],
+ [2,'Profil kaplama hattı','Paketler ve variller hattın önünde.','Profil raflarıyla makinenin çalışma alanını ayır.'],
+ [3,'Garpim ekstrüzyon hatları','Hatlarla aksesuar deposu aynı alanda.','Hatların yanına takım arabaları koy, çalışma sınırlarını işaretle.'],
+ [3,'Holler arası malzeme akışı','Profil istifleri ve konveyör yan yana.','Profil sıralarını düzenle, aktarma için geçiş bırak.'],
+ [3,'Yükleme kabini','Konveyör ve personel kapısı aynı cephede.','Yükleri kabin yanında hazırla, yaya geçişini ayrı tut.'],
+ [4,'Hırdavat ve profil girişi','Hırdavat kafesi sürgülü kapının önünde.','Kafesi yana taşı, kapı önünde boş alan bırak.'],
+ [4,'Pencere imalatı','Paletler ve kasalar tezgâhların çevresinde.','Ara ürünleri siparişe göre hareketli sehpalarda tut.'],
+ [4,'Sevkiyat hazırlığı','Pencere kasaları geniş bir alana yayılmış.','Sehpaları yükleme sırasına göre işaretli şeritlere diz.'],
+ [4,'Sevkiyat kapısı','Minibüs ve paketler kepenk önünü kapatıyor.','Sehpaları sola al, yükleme ve yaya geçişlerini aç.']
+];
+// pin konumları (şematik): her holde alanlar soldan sağa
+const HY=[0,44,116,188,260],HH=58;
+const pos=[[150,1],[420,1],[700,1],[110,2],[330,2],[560,2],[800,2],[220,3],[520,3],[840,3],[120,4],[380,4],[640,4],[880,4]];
+const svg=$('#planSvg'),NS='http://www.w3.org/2000/svg';
+let h='';
+for(let i=1;i<=4;i++)h+=`<rect class="hall" id="hall${i}" x="70" y="${HY[i]-HH/2}" width="910" height="${HH}" rx="2"/><text class="hl" x="12" y="${HY[i]+5}">Hol ${i}</text><line class="lane" x1="80" x2="970" y1="${HY[i]}" y2="${HY[i]}"/>`;
+h+=`<path d="M60 ${HY[4]+HH/2+14}H990" stroke="#3d4248" stroke-width="1.5"/><text x="990" y="${HY[4]+HH/2+30}" text-anchor="end" fill="#7d838a" font-family="Archivo,sans-serif" font-size="12" font-weight="600">Sevkiyat →</text>`;
+h+=pos.map(([x,hol],i)=>`<g class="pin" id="pin${i}" tabindex="0" role="button" aria-label="Alan ${i+1}: ${A[i][1]}" transform="translate(${x} ${HY[hol]})"><circle class="pulse" r="17"/><circle r="17"/><text>${i+1}</text></g>`).join('');
+svg.innerHTML=h;
+
+const tour=makeCmp($('#tourCmp'));
+let cur=0,playing=false,timer=0;const seen=new Set();
+const pre=i=>{[2*i+1,2*i+2].forEach(n=>{const im=new Image();im.src=`k${n}.jpg`})};
+function show(i,sweep){
+  cur=(i+14)%14;const [hol,t,o,p]=A[cur];
+  $('#tB').src=`k${2*cur+1}.jpg`;$('#tA').src=`k${2*cur+2}.jpg`;
+  $('#tB').alt=`${t}, bugün: ${o}`;$('#tA').alt=`${t}, öneri: ${p}`;
+  $('#tWhere').textContent=`Hol ${hol} · Alan ${cur+1}`;$('#tTitle').textContent=t;$('#tObs').textContent=o;$('#tPro').textContent=p;
+  $('#tCount').textContent=`${cur+1} / 14`;
+  $('#tProg').style.width=((cur+1)/14*100)+'%';
+  seen.add(cur);
+  $$('.pin').forEach((g,k)=>{g.classList.toggle('on',k===cur);g.classList.toggle('seen',seen.has(k));g.setAttribute('aria-pressed',k===cur)});
+  $$('.hall').forEach((r,k)=>r.classList.toggle('on',k+1===hol));
+  pre(cur+1);
+  if(sweep){tour.set(100);tour.to(0,1600,()=>setTimeout(()=>tour.to(50,700),500))}else tour.set(50);
+}
+function stopPlay(){playing=false;clearTimeout(timer);$('#tPlay').textContent='Turu oynat'}
+function step(){if(!playing)return;show(cur+1,true);timer=setTimeout(step,RM?3500:4600)}
+$('#tPlay').addEventListener('click',()=>{if(playing){stopPlay();return}playing=true;$('#tPlay').textContent='Duraklat';show(cur,true);timer=setTimeout(step,RM?3500:4600)});
+$('#tPrev').addEventListener('click',()=>{stopPlay();show(cur-1,true)});
+$('#tNext').addEventListener('click',()=>{stopPlay();show(cur+1,true)});
+$('#tourCmp').addEventListener('touched',stopPlay);
+$$('.pin').forEach((g,k)=>{const go=()=>{stopPlay();show(k,true)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+$('#saha').addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,.knob'))return;if(e.key==='ArrowRight'){stopPlay();show(cur+1,true)}if(e.key==='ArrowLeft'){stopPlay();show(cur-1,true)}});
+show(0,false);
+// bölüm görününce ilk alanı bir kez süpür
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();if(!playing)show(cur,true)}})},{threshold:.45});io.observe($('#tourCmp'));
+
+/* ---------- uzmanlık sekmeleri ---------- */
+const tabs=$$('[role=tab]');
+function tab(i,focus){tabs.forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#pn'+k).hidden=!on});if(focus)tabs[i].focus()}
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>tab(i));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();tab((i+d+3)%3,true)}})});
+$$('.qband a').forEach(a=>a.addEventListener('click',()=>tab(+a.dataset.tab)));
+
+/* ---------- yöntem: forklift kaydırmayla ilerler ---------- */
+const trackEl=$('#track'),fork=$('#fork'),lit=$('#roadLit'),stepsEl=$$('.step');
+function onScroll(){
+  const r=trackEl.getBoundingClientRect(),vh=innerHeight;
+  const k=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.6)));
+  const w=trackEl.clientWidth;fork.style.transform=`translateX(${k*(w-86)}px)`;
+  lit.style.clipPath=`inset(0 ${100-k*100}% 0 0)`;
+  stepsEl.forEach((s,i)=>s.classList.toggle('lit',k>=i/3+.04||matchMedia('(max-width:820px)').matches&&r.top<vh*.7));
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+// adım noktalarını yola hizala
+function place(){if(innerWidth<=820){stepsEl.forEach(s=>s.querySelector('.dot').style.left='');return}stepsEl.forEach(s=>{s.querySelector('.dot').style.left=(s.offsetLeft)+'px'})}
+const ro=new ResizeObserver(()=>{place();onScroll()});ro.observe(trackEl);
+
+/* ---------- diyaloglar ---------- */
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=$('#'+b.dataset.open);if(d.showModal)d.showModal();else d.setAttribute('open','');if(d.id==='film'){const v=$('#vid');v.play?.().catch(()=>{})}}));
+$$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(d.id==='film')$('#vid').pause()})});
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$('#vid').addEventListener('error',()=>$('#film').classList.add('err'));
+
+/* ---------- görüşme özeti ---------- */
+function summary(){const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+  return `Kirazoglu & Co. — Ön görüşme özeti (${ds})\n\nİşletme / sektör: ${$('#fSec').value.trim()||'-'}\nÖncelik: ${$('#fPri').value}\nÇözülmek istenen sorun:\n${$('#fIss').value.trim()||'-'}\n`}
+const ok=$('#fOk');
+$('#cForm').addEventListener('submit',async e=>{e.preventDefault();try{await navigator.clipboard.writeText(summary());ok.textContent='Özet panoya kopyalandı. LinkedIn mesajınıza yapıştırabilirsiniz.'}catch{ok.textContent='Kopyalanamadı; metni elle seçip kopyalayın.'}});
+$('#fDl').addEventListener('click',()=>{if(self.claude||/claude/.test(location.hostname)){ok.textContent='İndirme bu önizlemede kapalı, yayındaki sitede çalışır. Şimdilik Özeti kopyala düğmesini kullanın.';return}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain;charset=utf-8'}));a.download='gorusme-ozeti.txt';document.body.appendChild(a);a.click();a.remove();ok.textContent='Özet indirildi.'}catch{ok.textContent='İndirme bu görünümde açık değil; Özeti kopyala düğmesini kullanın.'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script data-goatcounter="https://kirazoglu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
