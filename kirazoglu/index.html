@@ -84,7 +84,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
   </div>
   <div class="shade"></div>
   <div class="wrap copy">
-    <div class="kick" style="color:#c6cacf">Yönetim danışmanlığı · Almanya / Türkiye</div>
+    <div class="kick" style="color:#c6cacf">Yönetim danışmanlığı · Frankfurt · İstanbul · Kayseri</div>
     <h1>Yatırımdan önce <span>değişimi görün.</span></h1>
     <p>Sanayi ve aile şirketlerine yatırım, operasyon ve kurumsallaşma kararlarında danışmanlık veriyoruz. Almanya ve Türkiye’de edindiğimiz deneyimle seçenekleri maliyet, süre ve beklenen fayda açısından karşılaştırıyoruz.</p>
     <div class="acts">
@@ -349,8 +349,10 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .ekip .wrap{position:relative;z-index:2}
 .ekip .kick{color:#c9cfd8}
 .ekip .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
-.arc{width:min(100%,460px);height:auto}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(70px,11vw,170px)}
+.route{margin-top:clamp(36px,5vw,64px)}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-weight:800;font-stretch:80%;font-size:clamp(17px,2vw,24px);margin-top:6px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
 .card{background:rgba(20,24,30,.78);backdrop-filter:blur(8px);border-top:6px solid var(--y);padding:24px;display:flex;flex-direction:column;gap:10px}
 .card .ph{display:flex;align-items:center;gap:16px}
 .card img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--y)}
@@ -365,23 +367,48 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
   <div class="bg" role="img" aria-label="Erciyes eteklerindeki sanayi bölgesinin temsili görünümü"></div>
   <div class="wrap">
     <div class="row">
-      <div><div class="kick">Almanya / Türkiye</div><h2 id="ekipT">Ortaklarımız</h2></div>
-      <svg class="arc" viewBox="0 0 460 120" aria-label="Almanya ile Kayseri arasında çalışan ekip">
-        <path d="M40 92 Q230 -10 420 92" fill="none" stroke="#ffcc00" stroke-width="3" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/></path>
-        <circle cx="40" cy="92" r="8" fill="#ffcc00"/><circle cx="420" cy="92" r="8" fill="#ffcc00"/>
-        <text x="40" y="116" fill="#fff" font-family="Archivo,sans-serif" font-weight="700" font-size="15" text-anchor="middle">Almanya</text>
-        <text x="420" y="116" fill="#fff" font-family="Archivo,sans-serif" font-weight="700" font-size="15" text-anchor="middle">Kayseri</text>
+      <div><div class="kick">Frankfurt · İstanbul · Kayseri</div><h2 id="ekipT">Ortaklarımız</h2></div>
+    </div>
+    <div class="route">
+      <svg viewBox="0 0 1200 170" aria-label="Frankfurt'tan İstanbul'a, oradan Kayseri'ye uzanan ekip">
+        <g class="sky" fill="#e6e9ed">
+          <!-- Frankfurt: Messeturm, Commerzbank Tower, Main Tower ve çevresi -->
+          <rect x="84" y="98" width="20" height="52"/><rect x="108" y="44" width="26" height="106"/><polygon points="108,44 121,24 134,44"/>
+          <rect x="140" y="84" width="22" height="66"/><rect x="168" y="14" width="32" height="136"/><rect x="182" y="2" width="4" height="14"/>
+          <rect x="206" y="72" width="16" height="78"/><rect x="228" y="34" width="26" height="116" rx="13" ry="6"/><rect x="239" y="16" width="3" height="20"/>
+          <rect x="260" y="88" width="30" height="62"/><rect x="294" y="104" width="22" height="46"/>
+          <!-- İstanbul: kubbeli cami ve minareler -->
+          <rect x="503" y="34" width="9" height="116"/><polygon points="503,34 507.5,12 512,34"/>
+          <rect x="530" y="58" width="8" height="92"/><polygon points="530,58 534,40 538,58"/>
+          <rect x="662" y="58" width="8" height="92"/><polygon points="662,58 666,40 670,58"/>
+          <rect x="688" y="34" width="9" height="116"/><polygon points="688,34 692.5,12 697,34"/>
+          <rect x="548" y="96" width="104" height="54"/><path d="M555 98a45 45 0 0 1 90 0z"/><rect x="599" y="40" width="2" height="16"/>
+          <path d="M540 120a22 22 0 0 1 44 0zM616 120a22 22 0 0 1 44 0z"/><rect x="540" y="118" width="120" height="32"/>
+          <!-- Kayseri: Erciyes ve sanayi çatıları -->
+          <polygon points="862,150 958,66 982,44 998,52 1028,30 1058,70 1138,150"/>
+          <path d="M900 150v-16l14-10v10l14-10v10l14-10v10l14-10v26zM1046 150v-18l16-12v12l16-12v12l16-12v30z" fill="#9aa1a8"/>
+        </g>
+        <polygon points="958,66 982,44 998,52 1028,30 1048,56 1030,52 1012,64 994,56 974,70" fill="#fff"/>
+        <line x1="60" y1="150" x2="1140" y2="150" stroke="#3a3f46" stroke-width="10"/>
+        <line class="dash" x1="200" y1="150" x2="1000" y2="150" stroke="#ffcc00" stroke-width="4" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="1.2s" repeatCount="indefinite"/></line>
+        <g fill="#ffcc00"><circle cx="200" cy="150" r="10"/><circle cx="600" cy="150" r="10"/><circle cx="1000" cy="150" r="10"/></g>
+        <g fill="#ffcc00">
+          <polygon points="-9,-8 9,0 -9,8"><animateMotion path="M210 150H990" dur="4.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="4.5s" repeatCount="indefinite"/></polygon>
+          <polygon points="-9,-8 9,0 -9,8"><animateMotion path="M210 150H990" dur="4.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="4.5s" begin="-1.5s" repeatCount="indefinite"/></polygon>
+          <polygon points="-9,-8 9,0 -9,8"><animateMotion path="M210 150H990" dur="4.5s" begin="-3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="4.5s" begin="-3s" repeatCount="indefinite"/></polygon>
+        </g>
       </svg>
+      <div class="cities"><span>Frankfurt</span><span>İstanbul</span><span>Kayseri</span></div>
     </div>
     <div class="people">
       <article class="card">
-        <div class="ph"><img src="p0.jpg" alt="Mehmet Kirazoğlu"><div><div class="loc">Partner · Almanya</div><h3>Mehmet Kirazoğlu</h3></div></div>
+        <div class="ph"><img src="p0.jpg" alt="Mehmet Kirazoğlu"><div><div class="loc">Partner · Frankfurt</div><h3>Mehmet Kirazoğlu</h3></div></div>
         <strong>Kurumsal strateji ve teknoloji</strong>
         <p>Almanya’da kurumsal strateji ve teknoloji alanında çalışan bir bilgisayar mühendisi ve üst düzey profesyonel. Yazılım mühendisliğinde 20 yılı aşkın deneyime sahip. Havacılıkta 13 yıl, üretimde 6 yıl görev aldı. Frankfurt School of Finance &amp; Management’ta Executive MBA programını tamamladı. Şirket sahiplerine teknoloji yatırımlarını önceliklendirme ve getirilerini ölçme konusunda yol gösteriyor.</p>
         <a href="https://de.linkedin.com/in/kirazoglu">LinkedIn profili</a>
       </article>
       <article class="card">
-        <div class="ph"><img src="p1.jpg" alt="Banu Etli Kirazoğlu"><div><div class="loc">Partner · Frankfurt – İstanbul</div><h3>Banu Etli Kirazoğlu</h3></div></div>
+        <div class="ph"><img src="p1.jpg" alt="Banu Kirazoğlu"><div><div class="loc">Partner · Frankfurt – İstanbul</div><h3>Banu Kirazoğlu</h3></div></div>
         <strong>Proje yönetimi ve uygulama</strong>
         <p>ODTÜ mezunu endüstri mühendisi ve PMP sertifikalı proje yöneticisi. İstanbul Fintech Week’te edindiği çok paydaşlı proje deneyimini işletmelerin dönüşüm çalışmalarına taşıyor. Yönetimin aldığı kararları, her ekibin sorumluluğunu, bütçesini ve teslim tarihini bildiği bir uygulama planına dönüştürüyor.</p>
         <a href="https://de.linkedin.com/in/banukirazoglu">LinkedIn profili</a>
@@ -413,7 +440,7 @@ footer a{color:#fff;font-weight:700}
     <button class="btn" type="button" data-open="contact">İletişime geçin</button>
   </div>
 </section>
-<footer><div class="wrap"><span>Kirazoglu &amp; Co. · Yönetim danışmanlığı · Almanya / Türkiye</span><a href="#bas">Başa dön ↑</a></div></footer>
+<footer><div class="wrap"><span>Kirazoglu &amp; Co. · Yönetim danışmanlığı · Frankfurt · İstanbul · Kayseri</span><a href="#bas">Başa dön ↑</a></div></footer>
 
 <style>
 dialog{border:0;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;background:var(--c2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -468,6 +495,7 @@ dialog.film .x{z-index:2}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM)document.querySelectorAll('.route svg,.ekip svg').forEach(s=>s.pauseAnimations?.());
 
 /* ---------- karşılaştırma bileşeni ---------- */
 function makeCmp(el){
