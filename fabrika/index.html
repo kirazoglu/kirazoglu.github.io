@@ -140,6 +140,7 @@ h1{font-size:clamp(34px,4.6vw,62px);color:#fff}
 .hall{fill:#24282c;stroke:#3d4248;stroke-width:1.5}.hall.on{fill:#2c3135;stroke:#6b7178}
 .hl{fill:#c3c8cd;font:700 15px Archivo,sans-serif}
 .lane{stroke:#ffcc00;stroke-width:2;stroke-dasharray:10 8;opacity:.35}
+.seg{fill:transparent;stroke:#3d4248;stroke-width:1.5;stroke-dasharray:4 5}.seg.on{fill:rgba(255,204,0,.13);stroke:#ffcc00;stroke-dasharray:none}.end{fill:#9aa1a8;font:700 13px Archivo,sans-serif}
 .pin{cursor:pointer;outline:none}
 .pin circle{fill:#15171a;stroke:#8b9198;stroke-width:2}
 .pin text{fill:#e5e7ea;font:800 15px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -156,7 +157,7 @@ footer a{color:#fff;font-weight:700}
 </style>
 <div class="wrap">
   <div class="plan">
-    <div class="cap"><span>Üretim binası, şematik plan</span><span>Sarı halka: gezilen duraklar</span></div>
+    <div class="cap"><span>Şematik plan · kutular bölge sırasını gösterir, ölçekli değildir</span><span>Sarı halka: gezilen duraklar</span></div>
     <div class="sc"><svg id="plan" viewBox="0 0 1000 330" role="group" aria-label="Dört koridorun şematik planı ve 14 durak"></svg></div>
   </div>
 </div>
@@ -221,9 +222,14 @@ function mode(slide){stage.classList.toggle('slide',slide);stage.classList.toggl
 $('#mSide').onclick=()=>mode(false);$('#mSlide').onclick=()=>{mode(true);sweep()};
 
 /* --- plan --- */
-const HY=[0,44,116,188,260],HH=58,pos=[150,420,700,110,330,560,800,220,520,840,120,380,640,880];
+const HY=[0,44,116,188,260],HH=58,L=D;
+const X0=80,X1=970,F='AwwAwwBwwBAwwB',PER=[0,3,4,3,4],FIRST=[0,0,3,7,10];
+const seg=i=>{const k=L[i][0],w=(X1-X0)/PER[k],j=i-FIRST[k];return[X0+j*w,X0+(j+1)*w]};
+const px=i=>{const[a,b]=seg(i);return F[i]==='A'?a+36:F[i]==='B'?b-36:(a+b)/2};
 let h='';for(let i=1;i<=4;i++)h+=`<rect class="hall" id="hall${i}" x="70" y="${HY[i]-HH/2}" width="910" height="${HH}" rx="2"/><text class="hl" x="18" y="${HY[i]+5}">K${i}</text><line class="lane" x1="80" x2="970" y1="${HY[i]}" y2="${HY[i]}"/>`;
-h+=D.map((d,i)=>`<g class="pin" id="pin${i}" tabindex="0" role="button" aria-label="Durak ${i+1}: ${d[1]}" transform="translate(${pos[i]} ${HY[d[0]]})"><circle class="pulse" r="17"/><circle r="17"/><text>${i+1}</text></g>`).join('');
+h+=L.map((d,i)=>{const[a,b]=seg(i);return`<rect class="seg" id="seg${i}" x="${a+3}" y="${HY[d[0]]-HH/2+5}" width="${b-a-6}" height="${HH-10}"/>`}).join('');
+h+=`<text class="end" x="80" y="${HY[4]+HH/2+26}">A · Revir ve arka avlu tarafı</text><text class="end" x="970" y="${HY[4]+HH/2+26}" text-anchor="end">B · Yükleme ve otopark tarafı</text>`;
+h+=D.map((d,i)=>`<g class="pin" id="pin${i}" tabindex="0" role="button" aria-label="Durak ${i+1}: ${d[1]}" transform="translate(${px(i)} ${HY[d[0]]})"><circle class="pulse" r="17"/><circle r="17"/><text>${i+1}</text></g>`).join('');
 $('#plan').innerHTML=h;
 let c='';D.forEach((d,i)=>{if(i&&d[0]!==D[i-1][0])c+='<span class="sep" aria-hidden="true"></span>';c+=`<button type="button" data-i="${i}" title="K${d[0]} · ${d[1]}" aria-label="Durak ${i+1}: ${d[1]}">${i+1}</button>`});
 $('#chips').innerHTML=c;
@@ -238,6 +244,7 @@ function show(i,doSweep){
   seen.add(cur);
   $$('.pin').forEach((g,j)=>{g.classList.toggle('on',j===cur);g.classList.toggle('seen',seen.has(j))});
   $$('.hall').forEach((r,j)=>r.classList.toggle('on',j+1===k));
+  $$('.seg').forEach((r,j)=>r.classList.toggle('on',j===cur));
   $$('#chips button').forEach(b=>{const j=+b.dataset.i;b.classList.toggle('seen',seen.has(j));b.setAttribute('aria-current',j===cur)});
   [2*cur+3,2*cur+4].forEach(n=>{if(n<=28){const im=new Image();im.src=`k${n}.jpg`}});
   if(doSweep)sweep();else setP(50);
