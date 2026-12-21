@@ -56,14 +56,14 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .hero{position:relative;background:var(--g);color:#fff;min-height:min(88vh,820px);display:grid;overflow:hidden}
 .hero .cmp{position:absolute;inset:0;border:0}
 .hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(16,18,20,.92) 0%,rgba(16,18,20,.72) 34%,rgba(16,18,20,0) 62%),linear-gradient(0deg,rgba(16,18,20,.85),rgba(16,18,20,0) 40%)}
-.hero .copy{width:100%;position:relative;z-index:3;align-self:end;padding:120px 0 clamp(40px,7vh,84px);pointer-events:none}
+.hero .copy{width:100%;position:relative;z-index:3;align-self:end;padding-top:120px;padding-bottom:clamp(40px,7vh,84px);pointer-events:none}
 .hero .copy>*{pointer-events:auto}
 .hero h1{font-size:clamp(46px,7vw,100px);font-stretch:68%;max-width:8em;font-weight:900;line-height:.95}
 .hero h1 span{display:block;color:var(--y)}
 .hero p{max-width:31em;font-size:clamp(17px,1.5vw,19px);color:#dfe2e5;margin:22px 0 30px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:14px}
 .hero .note{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:22px;font-size:13px;color:#c6cacf;max-width:300px;text-align:right;pointer-events:none}
-@media(max-width:760px){.hero{min-height:auto}.hero .cmp{position:relative;inset:auto;height:56vw;min-height:240px}.hero .shade{display:none}.hero .copy{padding:28px 0 36px}.hero .note{position:static;text-align:left;padding:0 16px 20px;max-width:none}}
+@media(max-width:760px){.hero{min-height:auto}.hero .cmp{position:relative;inset:auto;height:56vw;min-height:240px}.hero .shade{display:none}.hero .copy{padding-top:28px;padding-bottom:36px}.hero .note{position:static;text-align:left;padding:0 16px 20px;max-width:none}}
 /* karşılaştırma bileşeni */
 .cmp{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#2b2e31;cursor:ew-resize}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
