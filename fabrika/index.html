@@ -1,21 +1,272 @@
-<!doctype html><html lang="tr"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kayseri • Dört holde 14 durak</title>
-<meta name="robots" content="noindex,nofollow"><style>video{display:block;width:100%;max-height:73vh;background:#000;margin:10px auto}dialog{border:none;background:#071823;color:white;width:min(95vw,1300px);padding:16px}dialog::backdrop{background:#000d}
-*{box-sizing:border-box}body{background:#071823;color:#f5fbff;font:17px "Segoe UI",sans-serif;margin:2.4vh auto;width:95%;max-width:1800px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}strong{font:700 15px monospace;letter-spacing:1px;color:#65ebce}button,select{cursor:pointer;background:#163246;border:1px solid #335569;color:white;padding:10px 15px;font:inherit;border-radius:6px;max-width:100%}button:hover,button.on{background:#66e8cb;color:#091927}h1{font-size:clamp(22px,3vw,42px);margin:14px 0}main{display:flex;gap:8px;position:relative;margin:14px auto 0}figure{position:relative;flex:1;margin:0}img{width:100%;display:block}b{position:absolute;top:10px;background:#081822ed;padding:7px 12px;color:#ffbe72;font-size:clamp(11px,1.3vw,17px);left:10px}figure+figure b{right:10px;left:auto;color:#65ebce}main.slide{max-width:min(110vh,100%)}.slide figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}.slide #split{position:absolute;left:var(--x);height:100%;width:3px;background:white;pointer-events:none;box-shadow:0 0 8px #000}.slide #split:after{content:'↔';position:absolute;top:50%;background:#65ebce;color:#071823;border-radius:50%;padding:5px 10px;transform:translate(-47%,-50%);font-size:25px}input{display:none}.slide input{display:block;position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}p{border-top:3px solid #ffbe72;padding-top:10px;font-size:clamp(15px,1.6vw,23px);margin:10px 0 18px}p+p{border-color:#65ebce}footer{color:#aac2cd;font-size:14px}small{color:#aac2cd} @media(max-width:680px){main:not(.slide){display:block}figure+figure{margin-top:5px}.slide figure+figure{margin-top:0}button,select{font-size:14px;padding:8px}header{gap:4px}body{margin:8px auto}}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayseri saha turu — Kirazoglu & Co.</title>
+<meta name="claude:search" content="Bir fabrikanın dört holündeki on dört alanı adım adım gösteren sunum sayfası. Her alan için bugünkü drone çekimi ile önerilen düzen yan yana ya da sürüklenebilir bir çizgiyle karşılaştırılır, gözlem ve öneri altta yazılıdır; şematik kat planı, tur modu ve tam ekran düğmesi vardır. Grafit zemin ve iş güvenliği sarısıyla endüstriyel bir tasarım; saha turu, önce-sonra sunumu.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--y:#ffcc00;--yd:#e0b300;--g:#1b1e21;--g2:#26292d;--g3:#15171a;--ink:#eef0f2;--mute:#9aa1a8;--line:#3a3f45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--ink);font:16.5px/1.55 Archivo,'Archivo Narrow',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:76%;line-height:1.04;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;border:2px solid #5a6067;background:none;color:#fff;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px;white-space:nowrap}
+.btn:hover{border-color:#fff}
+.btn.y{background:var(--y);border-color:var(--y);color:#15171a}.btn.y:hover{background:var(--yd);border-color:var(--yd)}
+.btn[aria-pressed=true]{background:#fff;border-color:#fff;color:#15171a}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<header><strong>KAYSERİ &nbsp; / &nbsp; ELBE + MYWIN + GARPİM</strong><button id="watch" class="on">▶ Filmi izle · 1:41</button><select id="sel" aria-label="Durak"></select></header>
-<nav><h1 id="tit"></h1><div><button id="both" class="on">Yan yana</button> <button id="sw">Sürükle ve karşılaştır</button></div></nav>
-<main id="stage" style="--x:50%"><figure><img id="a1" alt="Drone çekimi"><b>BUGÜN</b></figure><figure><img id="a2" alt="Öneri"><b>GELECEK • ÖNERİ</b></figure><div id="split"></div><input id="pos" type="range" min="0" max="100" value="50" aria-label="Karşılaştırma çizgisi"></main>
-<section><p id="a3"></p><p id="a4"></p></section>
-<nav><button id="prev">← Önceki</button><strong id="counter"></strong><button id="next">Sonraki →</button></nav>
-<footer><span>Sol görüntü drone çekiminden alınmıştır. Sağdaki yapay zekâ görselleştirmesi temsilidir. Ölçüler, kapılar ve geçişler sahada doğrulanmalıdır.</span></footer>
-<dialog id="film"><nav><strong>14 DURAK / KAYSERİ</strong><button id="shut">Kapat ×</button></nav><div id="statusfilm" role="status"></div><video id="player" controls playsinline preload="none" poster="k12.jpg"></video></dialog><script>
-let loading=false;watch.onclick=async()=>{film.showModal();if(loading)return;if(!player.src){loading=true;try{let done=0,nextPart=0,parts=[];statusfilm.textContent='Video yükleniyor…';await Promise.all(Array.from({length:5},async()=>{while(nextPart<32){let i=nextPart++,res=await fetch('v'+i+'.bin');if(!res.ok)throw Error();parts[i]=await res.arrayBuffer();statusfilm.textContent='Video yükleniyor  %'+Math.round(++done*100/32)}}));const file=new Blob(parts,{type:'video/mp4'});if(file.size!==23516681)throw Error();player.src=URL.createObjectURL(file);statusfilm.textContent=''}catch{statusfilm.textContent='Yüklenemedi. Pencereyi kapatıp tekrar deneyin.';return}finally{loading=false}}if(film.open)player.play().catch(()=>{statusfilm.textContent='Başlatmak için oynat simgesine dokunun.'})};shut.onclick=()=>film.close();film.onclose=()=>player.pause();
+</head>
+<body>
 
-const data=[[1, "Profil artıkları", "Revir önündeki profiller karışık istiflenmiş.", "Kullanılabilir parçaları ayır, kısa parçaları boylarına göre topla.", "k1.jpg", "k2.jpg"], [1, "Merdiven ve iskele montajı", "Montaj ile geçiş alanı iç içe.", "Masaların sınırlarını belirle, orta geçişi açık tut.", "k3.jpg", "k4.jpg"], [1, "Panjur, cam balkon ve sineklik", "Malzemeler masaların çevresine yayılıyor.", "Parçaları tezgâh yanında kutulara, uzun profilleri rafa al.", "k5.jpg", "k6.jpg"], [2, "Mal kabul ve granül deposu", "Arka kapı önünde otomobil ve granül torbaları var.", "Kapı önünü boşalt, torbalar için palet yerlerini işaretle.", "k7.jpg", "k8.jpg"], [2, "Destek sacı üretimi", "Rulolar ve hammadde aynı geçişi paylaşıyor.", "Ruloları beşiklere al, granül stokunu ayrı sırada tut.", "k9.jpg", "k10.jpg"], [2, "Uzun profil deposu", "Zemindeki paketler geçişi daraltıyor.", "Profilleri konsol raflara taşı, manevra alanını açık bırak.", "k11.jpg", "k12.jpg"], [2, "Profil kaplama hattı", "Paketler ve variller hattın önünde.", "Profil raflarıyla makinenin çalışma alanını ayır.", "k13.jpg", "k14.jpg"], [3, "Garpim ekstrüzyon hatları", "Hatlarla aksesuar deposu aynı alanda.", "Hatların yanına takım arabaları koy, çalışma sınırlarını işaretle.", "k15.jpg", "k16.jpg"], [3, "Holler arası malzeme akışı", "Profil istifleri ve konveyör yan yana.", "Profil sıralarını düzenle, aktarma için geçiş bırak.", "k17.jpg", "k18.jpg"], [3, "Yükleme kabini", "Konveyör ve personel kapısı aynı cephede.", "Yükleri kabin yanında hazırla, yaya geçişini ayrı tut.", "k19.jpg", "k20.jpg"], [4, "Hırdavat ve profil girişi", "Hırdavat kafesi sürgülü kapının önünde.", "Kafesi yana taşı, kapı önünde boş alan bırak.", "k21.jpg", "k22.jpg"], [4, "Pencere imalatı", "Paletler ve kasalar tezgâhların çevresinde.", "Ara ürünleri siparişe göre hareketli sehpalarda tut.", "k23.jpg", "k24.jpg"], [4, "Sevkiyat hazırlığı", "Pencere kasaları geniş bir alana yayılmış.", "Sehpaları yükleme sırasına göre işaretli şeritlere diz.", "k25.jpg", "k26.jpg"], [4, "Sevkiyat kapısı", "Minibüs ve paketler kepenk önünü kapatıyor.", "Sehpaları sola al, yükleme ve yaya geçişlerini aç.", "k27.jpg", "k28.jpg"]];
-let ix=0;data.forEach(([h,n],j)=>sel.add(new Option('K'+h+'  ·  '+n,j)));
-function show(j){ix=(j+data.length)%data.length;let [h,n,a,b,x,y]=data[ix];sel.selectedIndex=ix;tit.textContent='K'+h+'  /  '+n;a1.src=x;a2.src=y;a3.textContent=a;a4.textContent=b;counter.textContent=(ix+1)+' / 14';pos.value=50;pos.oninput()}
-pos.oninput=()=>stage.style.setProperty('--x',pos.value+'%');
-function mode(s){stage.classList.toggle('slide',s);both.classList.toggle('on',!s);sw.classList.toggle('on',s)}
-both.onclick=()=>mode(false);sw.onclick=()=>mode(true);prev.onclick=()=>show(ix-1);next.onclick=()=>show(ix+1);sel.onchange=()=>show(sel.selectedIndex);
-document.onkeydown=e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')show(ix+1);if(e.key==='ArrowLeft')show(ix-1)};show(0)
-</script></html>
+<style>
+header{position:sticky;top:0;z-index:40;background:rgba(21,23,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-weight:800;font-stretch:80%;font-size:20px;white-space:nowrap}
+.logo svg{flex:none}
+.site{color:var(--mute);font-weight:700;font-size:14px;padding-left:18px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .acts{margin-left:auto;display:flex;gap:10px}
+@media(max-width:760px){.site,#fs{display:none}header .btn{min-height:40px;padding:0 12px;font-size:14px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="../kirazoglu/" aria-label="Kirazoglu & Co. ana sayfası">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#ffcc00"/><path d="M9 8h6v10l9-10h7L21 19l11 13h-7l-10-12v12H9z" fill="#15171a"/></svg>
+      <span>Kirazoglu &amp; Co.</span>
+    </a>
+    <span class="site">Kayseri · ELBE + MYWIN + GARPİM</span>
+    <div class="acts">
+      <button class="btn" type="button" id="fs">Tam ekran</button>
+      <button class="btn y" type="button" id="watch"><svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Filmi izle · 1:41</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.top{padding-top:clamp(22px,3vw,36px);padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 30px}
+.where{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--mute);margin-bottom:10px}
+.where::before{content:"";width:34px;height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 6px,#15171a 6px 12px)}
+.where b{color:var(--y)}
+h1{font-size:clamp(34px,4.6vw,62px);color:#fff}
+.mode{display:flex;border:2px solid #5a6067}
+.mode button{min-height:44px;padding:0 16px;border:0;background:none;color:#cfd3d7;font:700 15px Archivo,sans-serif;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--y);color:#15171a}
+</style>
+<div class="wrap top">
+  <div>
+    <div class="where"><span><b id="hol">K1</b> · Durak <span id="no">1</span> / 14</span></div>
+    <h1 id="tit">Profil artıkları</h1>
+  </div>
+  <div class="mode" role="group" aria-label="Görünüm">
+    <button type="button" id="mSide" aria-pressed="true">Yan yana</button>
+    <button type="button" id="mSlide" aria-pressed="false">Sürükle ve karşılaştır</button>
+  </div>
+</div>
+
+<style>
+.stage{position:relative;background:var(--g3)}
+.stage .pane{position:relative;margin:0;overflow:hidden;background:#2b2e31;aspect-ratio:16/9}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:14px;z-index:3;padding:6px 12px;font-weight:800;font-size:14px;background:rgba(21,23,26,.86);color:#fff}
+.tag.a{background:var(--y);color:#15171a}
+/* yan yana */
+.stage.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.stage.side .tag{left:14px}
+.stage.side .bar,.stage.side .knob{display:none}
+/* sürükle */
+.stage.slide{max-width:min(1480px,150vh);margin:0 auto;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage.slide .pane:last-of-type{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p,50%))}
+.stage.slide .pane:first-of-type .tag{left:14px}.stage.slide .pane:last-of-type .tag{right:14px}
+.bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:var(--y);z-index:4;pointer-events:none}
+.knob{position:absolute;top:50%;left:var(--p,50%);width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--y);color:#15171a;border:0;z-index:5;font:800 18px Archivo,sans-serif;cursor:ew-resize;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+@media(max-width:700px){.stage.side{grid-template-columns:1fr}}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .4s}
+</style>
+<div class="wrap">
+  <div class="stage side" id="stage" style="--p:50%">
+    <figure class="pane"><img id="iB" alt=""><span class="tag">Bugün</span></figure>
+    <figure class="pane"><img id="iA" alt=""><span class="tag a">Gelecek · Öneri</span></figure>
+    <div class="bar"></div><button class="knob" type="button" id="knob" role="slider" aria-label="Karşılaştırma çizgisi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">‹›</button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</div>
+
+<style>
+.text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:26px 0 8px}
+.text dt{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:6px}
+.text dd{margin:0;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#fff;padding-left:16px;border-left:5px solid #6b7178}
+.text div:last-child dd{border-color:var(--y)}
+.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0 6px}
+.nav .count{font-weight:800;font-stretch:78%;font-size:24px;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+.nav .play{margin-left:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0 0}
+.chips button{width:44px;height:44px;border:2px solid #4a5057;background:var(--g3);color:#e5e7ea;font:800 16px Archivo,sans-serif;font-stretch:80%;cursor:pointer}
+.chips button.seen{border-color:var(--y)}
+.chips button[aria-current=true]{background:var(--y);border-color:var(--y);color:#15171a}
+.chips .sep{width:2px;background:var(--line);margin:0 6px}
+@media(max-width:700px){.text{grid-template-columns:1fr}.nav .play{margin-left:0}}
+</style>
+<div class="wrap">
+  <dl class="text">
+    <div><dt>Gözlem</dt><dd id="obs"></dd></div>
+    <div><dt>Öneri</dt><dd id="pro"></dd></div>
+  </dl>
+  <div class="nav">
+    <button class="btn" type="button" id="prev">← Önceki</button>
+    <span class="count" id="count">1 / 14</span>
+    <button class="btn" type="button" id="next">Sonraki →</button>
+    <button class="btn y play" type="button" id="play">Turu oynat</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Duraklar"></div>
+</div>
+
+<style>
+.plan{margin:28px 0 0;background:var(--g3);padding:16px clamp(12px,2vw,24px) 10px}
+.plan .cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.plan .sc{overflow-x:auto}
+.plan svg{width:100%;min-width:680px;height:auto;display:block}
+.hall{fill:#24282c;stroke:#3d4248;stroke-width:1.5}.hall.on{fill:#2c3135;stroke:#6b7178}
+.hl{fill:#c3c8cd;font:700 15px Archivo,sans-serif}
+.lane{stroke:#ffcc00;stroke-width:2;stroke-dasharray:10 8;opacity:.35}
+.pin{cursor:pointer;outline:none}
+.pin circle{fill:#15171a;stroke:#8b9198;stroke-width:2}
+.pin text{fill:#e5e7ea;font:800 15px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.seen circle{stroke:#ffcc00}
+.pin:hover circle,.pin:focus-visible circle{stroke:#fff;fill:#33383d}
+.pin.on circle{fill:#ffcc00;stroke:#ffcc00}.pin.on text{fill:#15171a}
+.pin .pulse{fill:none;stroke:#ffcc00;stroke-width:2;opacity:0}
+.pin.on .pulse{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{r:17;opacity:.9}100%{r:34;opacity:0}}
+footer{margin-top:34px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding-top:20px;padding-bottom:28px;font-size:14px;color:var(--mute)}
+footer p{margin:0;max-width:62em}
+footer a{color:#fff;font-weight:700}
+</style>
+<div class="wrap">
+  <div class="plan">
+    <div class="cap"><span>Üretim binası, şematik plan</span><span>Sarı halka: gezilen duraklar</span></div>
+    <div class="sc"><svg id="plan" viewBox="0 0 1000 330" role="group" aria-label="Dört koridorun şematik planı ve 14 durak"></svg></div>
+  </div>
+</div>
+<footer><div class="wrap">
+  <p>Sol görüntü drone çekiminden alınmıştır. Sağdaki yapay zekâ görselleştirmesi temsilidir. Ölçüler, kapılar ve geçişler sahada doğrulanmalıdır.</p>
+  <span>Hazırlayan: <a href="../kirazoglu/">Kirazoglu &amp; Co.</a></span>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;width:min(1300px,calc(100vw - 20px));max-width:none;background:#000;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,10,12,.85);backdrop-filter:blur(3px)}
+dialog .bar2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--g3);border-top:8px solid var(--y)}
+dialog .bar2 b{font-weight:800;font-stretch:80%;font-size:18px}
+dialog video{display:block;width:100%;max-height:78vh;aspect-ratio:16/9;background:#000}
+.load{padding:10px 12px;background:var(--g3)}
+.load[hidden]{display:none}
+.load .t{font-size:14px;color:#cfd3d7;margin-bottom:6px}
+.load .b{height:6px;background:var(--line)}.load .b i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+</style>
+<dialog id="film" aria-label="Çalışma filmi">
+  <div class="bar2"><b>14 durak · Kayseri</b><button class="btn" type="button" id="shut">Kapat ×</button></div>
+  <div class="load" id="load" hidden><div class="t" id="loadT" role="status">Video yükleniyor…</div><div class="b"><i id="loadB"></i></div></div>
+  <video id="player" controls playsinline preload="none" poster="k12.jpg"></video>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=[
+ [1,'Profil artıkları','Revir önündeki profiller karışık istiflenmiş.','Kullanılabilir parçaları ayır, kısa parçaları boylarına göre topla.'],
+ [1,'Merdiven ve iskele montajı','Montaj ile geçiş alanı iç içe.','Masaların sınırlarını belirle, orta geçişi açık tut.'],
+ [1,'Panjur, cam balkon ve sineklik','Malzemeler masaların çevresine yayılıyor.','Parçaları tezgâh yanında kutulara, uzun profilleri rafa al.'],
+ [2,'Mal kabul ve granül deposu','Arka kapı önünde otomobil ve granül torbaları var.','Kapı önünü boşalt, torbalar için palet yerlerini işaretle.'],
+ [2,'Destek sacı üretimi','Rulolar ve hammadde aynı geçişi paylaşıyor.','Ruloları beşiklere al, granül stokunu ayrı sırada tut.'],
+ [2,'Uzun profil deposu','Zemindeki paketler geçişi daraltıyor.','Profilleri konsol raflara taşı, manevra alanını açık bırak.'],
+ [2,'Profil kaplama hattı','Paketler ve variller hattın önünde.','Profil raflarıyla makinenin çalışma alanını ayır.'],
+ [3,'Garpim ekstrüzyon hatları','Hatlarla aksesuar deposu aynı alanda.','Hatların yanına takım arabaları koy, çalışma sınırlarını işaretle.'],
+ [3,'Holler arası malzeme akışı','Profil istifleri ve konveyör yan yana.','Profil sıralarını düzenle, aktarma için geçiş bırak.'],
+ [3,'Yükleme kabini','Konveyör ve personel kapısı aynı cephede.','Yükleri kabin yanında hazırla, yaya geçişini ayrı tut.'],
+ [4,'Hırdavat ve profil girişi','Hırdavat kafesi sürgülü kapının önünde.','Kafesi yana taşı, kapı önünde boş alan bırak.'],
+ [4,'Pencere imalatı','Paletler ve kasalar tezgâhların çevresinde.','Ara ürünleri siparişe göre hareketli sehpalarda tut.'],
+ [4,'Sevkiyat hazırlığı','Pencere kasaları geniş bir alana yayılmış.','Sehpaları yükleme sırasına göre işaretli şeritlere diz.'],
+ [4,'Sevkiyat kapısı','Minibüs ve paketler kepenk önünü kapatıyor.','Sehpaları sola al, yükleme ve yaya geçişlerini aç.']
+];
+const stage=$('#stage'),knob=$('#knob');
+let cur=0,p=50,anim=0,playing=false,timer=0;const seen=new Set();
+
+/* --- karşılaştırma çizgisi --- */
+const setP=v=>{p=Math.max(0,Math.min(100,v));stage.style.setProperty('--p',p+'%');knob.setAttribute('aria-valuenow',Math.round(p))};
+const stopA=()=>{cancelAnimationFrame(anim);anim=0};
+function sweep(){stopA();if(!stage.classList.contains('slide')||RM){setP(50);return}
+  const seq=[[100,0],[0,1500],[0,450],[50,700]];let i=0,a=100,t0=0;setP(100);
+  const f=t=>{if(!t0)t0=t;const [to,ms]=seq[i];const k=ms?Math.min(1,(t-t0)/ms):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setP(a+(to-a)*e);if(k>=1){a=to;i++;t0=t;if(i>=seq.length){anim=0;return}}anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+let drag=false;const at=e=>{const r=stage.getBoundingClientRect();setP((e.clientX-r.left)/r.width*100)};
+stage.addEventListener('pointerdown',e=>{if(!stage.classList.contains('slide'))return;drag=true;stopA();stopPlay();stage.setPointerCapture(e.pointerId);at(e)});
+stage.addEventListener('pointermove',e=>{if(drag)at(e)});
+['pointerup','pointercancel'].forEach(x=>stage.addEventListener(x,()=>drag=false));
+knob.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d!=null){e.preventDefault();e.stopPropagation();stopA();stopPlay();setP(p+d)}});
+
+function mode(slide){stage.classList.toggle('slide',slide);stage.classList.toggle('side',!slide);$('#mSide').setAttribute('aria-pressed',!slide);$('#mSlide').setAttribute('aria-pressed',slide);stopA();setP(50);try{localStorage.setItem('fabMode',slide?'slide':'side')}catch{}}
+$('#mSide').onclick=()=>mode(false);$('#mSlide').onclick=()=>{mode(true);sweep()};
+
+/* --- plan --- */
+const HY=[0,44,116,188,260],HH=58,pos=[150,420,700,110,330,560,800,220,520,840,120,380,640,880];
+let h='';for(let i=1;i<=4;i++)h+=`<rect class="hall" id="hall${i}" x="70" y="${HY[i]-HH/2}" width="910" height="${HH}" rx="2"/><text class="hl" x="18" y="${HY[i]+5}">K${i}</text><line class="lane" x1="80" x2="970" y1="${HY[i]}" y2="${HY[i]}"/>`;
+h+=D.map((d,i)=>`<g class="pin" id="pin${i}" tabindex="0" role="button" aria-label="Durak ${i+1}: ${d[1]}" transform="translate(${pos[i]} ${HY[d[0]]})"><circle class="pulse" r="17"/><circle r="17"/><text>${i+1}</text></g>`).join('');
+$('#plan').innerHTML=h;
+let c='';D.forEach((d,i)=>{if(i&&d[0]!==D[i-1][0])c+='<span class="sep" aria-hidden="true"></span>';c+=`<button type="button" data-i="${i}" title="K${d[0]} · ${d[1]}" aria-label="Durak ${i+1}: ${d[1]}">${i+1}</button>`});
+$('#chips').innerHTML=c;
+
+/* --- gösterim --- */
+function show(i,doSweep){
+  cur=(i+14)%14;const [k,t,o,pr]=D[cur];
+  $('#iB').src=`k${2*cur+1}.jpg`;$('#iA').src=`k${2*cur+2}.jpg`;
+  $('#iB').alt=`${t}, bugün: ${o}`;$('#iA').alt=`${t}, öneri: ${pr}`;
+  $('#hol').textContent='K'+k;$('#no').textContent=cur+1;$('#tit').textContent=t;$('#obs').textContent=o;$('#pro').textContent=pr;
+  $('#count').textContent=`${cur+1} / 14`;$('#prog').style.width=((cur+1)/14*100)+'%';
+  seen.add(cur);
+  $$('.pin').forEach((g,j)=>{g.classList.toggle('on',j===cur);g.classList.toggle('seen',seen.has(j))});
+  $$('.hall').forEach((r,j)=>r.classList.toggle('on',j+1===k));
+  $$('#chips button').forEach(b=>{const j=+b.dataset.i;b.classList.toggle('seen',seen.has(j));b.setAttribute('aria-current',j===cur)});
+  [2*cur+3,2*cur+4].forEach(n=>{if(n<=28){const im=new Image();im.src=`k${n}.jpg`}});
+  if(doSweep)sweep();else setP(50);
+}
+function stopPlay(){playing=false;clearTimeout(timer);$('#play').textContent='Turu oynat'}
+function step(){if(!playing)return;show(cur+1,true);timer=setTimeout(step,5200)}
+$('#play').onclick=()=>{if(playing){stopPlay();return}playing=true;$('#play').textContent='Duraklat';show(cur,true);timer=setTimeout(step,5200)};
+$('#prev').onclick=()=>{stopPlay();show(cur-1,true)};$('#next').onclick=()=>{stopPlay();show(cur+1,true)};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopPlay();show(+b.dataset.i,true)}});
+$$('.pin').forEach((g,j)=>{const go=()=>{stopPlay();show(j,true)};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+document.addEventListener('keydown',e=>{if($('#film').open||e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'){stopPlay();show(cur+1,true)}if(e.key==='ArrowLeft'){stopPlay();show(cur-1,true)}});
+
+/* --- tam ekran --- */
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch{}};
+document.addEventListener('fullscreenchange',()=>$('#fs').textContent=document.fullscreenElement?'Tam ekrandan çık':'Tam ekran');
+
+/* --- film: parçalı yükleme --- */
+const film=$('#film'),player=$('#player'),load=$('#load'),lt=$('#loadT'),lb=$('#loadB');let loading=false;
+$('#watch').onclick=async()=>{film.showModal();if(loading)return;
+  if(!player.src){loading=true;load.hidden=false;
+    try{let done=0,next=0;const parts=[];
+      await Promise.all(Array.from({length:5},async()=>{while(next<32){const i=next++;const r=await fetch('v'+i+'.bin');if(!r.ok)throw Error();parts[i]=await r.arrayBuffer();done++;lt.textContent='Video yükleniyor… %'+Math.round(done*100/32);lb.style.width=(done*100/32)+'%'}}));
+      const file=new Blob(parts,{type:'video/mp4'});if(file.size!==23516681)throw Error();
+      player.src=URL.createObjectURL(file);load.hidden=true}
+    catch{lt.textContent='Film yüklenemedi. Pencereyi kapatıp tekrar deneyin.';lb.style.width='0';return}
+    finally{loading=false}}
+  if(film.open)player.play().catch(()=>{})};
+$('#shut').onclick=()=>film.close();film.addEventListener('close',()=>player.pause());
+film.addEventListener('click',e=>{if(e.target===film)film.close()});
+
+let m='side';try{m=localStorage.getItem('fabMode')||'side'}catch{}
+mode(m==='slide');show(0,false);
+}
+</script>
+<script data-goatcounter="https://kirazoglu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
