@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Senior Companion: Laura ruft an</title>
+<title>AI Senior Companion: Laura ruft an und hört zu</title>
 <meta name="description" content="Ein tägliches Telefongespräch mit einer KI für ältere Menschen, ohne Smartphone und ohne App. Testfamilien gesucht.">
-<meta property="og:title" content="Laura ruft an. Laura ist eine KI.">
-<meta property="og:description" content="Ein tägliches Telefongespräch für ältere Menschen, ohne Smartphone und ohne App. Testfamilien gesucht.">
+<meta property="og:title" content="Ihre Mutter hat viel zu erzählen.">
+<meta property="og:description" content="Laura ist eine KI, die anruft und zuhört: ein tägliches Telefongespräch für ältere Menschen, ohne Smartphone und ohne App. Testfamilien gesucht.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kirazoglu.github.io/senior-companion/">
 <meta property="og:image" content="https://kirazoglu.github.io/senior-companion/preview.png">
@@ -25,7 +25,12 @@ h1{font-weight:800;font-size:min(5.1vw,66px);line-height:1.04;letter-spacing:-.0
 .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:17px 26px;border-radius:6px;text-decoration:none}
 .btn:hover{background:#34472A}
 .hero .note{font-size:18px;margin:18px 0 0}
-.dial{width:128%;display:block}
+figure{margin:0;position:relative}
+.dial,.herr{width:100%;display:block}
+blockquote{margin:-46px 0 0;position:relative;background:#fff;border-radius:22px 22px 22px 4px;padding:20px 24px;font-size:23px;line-height:1.35;font-weight:700}
+figcaption{font-size:17px;margin-top:12px}
+.kurz{padding-top:0}
+.kurz .two{align-items:center}
 .turn{transform-origin:300px 300px;animation:dial 2.4s .5s both}
 @keyframes dial{0%{transform:rotate(0);animation-timing-function:ease-in-out}38%{transform:rotate(150deg);animation-timing-function:linear}46%{transform:rotate(150deg);animation-timing-function:linear}100%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){.turn{animation:none}}
@@ -55,8 +60,8 @@ footer p{margin:0 0 8px;max-width:44em}
 @media (max-width:820px){
 h1{font-size:10.5vw}
 .hero .in,.two{grid-template-columns:minmax(0,1fr);gap:28px}
-.hero .in{padding-top:44px;padding-bottom:0}
-.dial{width:112%;margin-bottom:-42%}
+.hero .in{padding-top:44px;padding-bottom:40px}
+.herr{max-width:340px}
 section{padding:56px 0}
 .talk div{grid-template-columns:1fr;gap:0}
 }
@@ -66,25 +71,60 @@ section{padding:56px 0}
 <body>
 <header class="hero"><div class="in">
 <div>
-<h1>Laura ruft an.<br>Laura ist eine KI.</h1>
-<p>Ein Telefongespräch von etwa zehn Minuten am Tag, für ältere Menschen, die gern erzählen. Es läuft über das normale Telefon, ohne Smartphone und ohne App.</p>
+<h1>Ihre Mutter hat viel zu erzählen.</h1>
+<p>Laura ruft jeden Tag an und hört zu. Laura ist eine KI. Gedacht sind etwa zehn Minuten über das normale Telefon, ohne Smartphone und ohne App. Wenn es gerade schön ist, darf es länger dauern.</p>
 <a class="btn" href="https://www.linkedin.com/in/kirazoglu/" data-goatcounter-click="click/senior-hero" target="_blank" rel="noopener">Über LinkedIn als Testfamilie melden</a>
 <p class="note">Ich suche fünf Familien. Zu kaufen gibt es noch nichts.</p>
 </div>
-<svg class="dial" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="296" fill="#3E5529"/><g class="turn"><circle cx="300" cy="300" r="268" fill="#58733A"/><g font-size="38" font-weight="700" fill="#1C2915" text-anchor="middle"><circle cx="396.2" cy="119.0" r="41" fill="#E9EFD9"/><text x="396.2" y="132.0">1</text><circle cx="298.2" cy="95.0" r="41" fill="#E9EFD9"/><text x="298.2" y="108.0">2</text><circle cx="200.6" cy="120.7" r="41" fill="#E9EFD9"/><text x="200.6" y="133.7">3</text><circle cx="127.1" cy="189.9" r="41" fill="#E9EFD9"/><text x="127.1" y="202.9">4</text><circle cx="95.5" cy="285.7" r="41" fill="#E9EFD9"/><text x="95.5" y="298.7">5</text><circle cx="113.5" cy="385.0" r="41" fill="#E9EFD9"/><text x="113.5" y="398.0">6</text><circle cx="176.6" cy="463.7" r="41" fill="#E9EFD9"/><text x="176.6" y="476.7">7</text><circle cx="269.7" cy="502.7" r="41" fill="#E9EFD9"/><text x="269.7" y="515.7">8</text><circle cx="370.1" cy="492.6" r="41" fill="#E9EFD9"/><text x="370.1" y="505.6">9</text><circle cx="453.5" cy="435.8" r="41" fill="#E9EFD9"/><text x="453.5" y="448.8">0</text></g></g><circle cx="300" cy="300" r="118" fill="#E9EFD9"/><g font-weight="700" fill="#1C2915" text-anchor="middle"><text x="300" y="296" font-size="40">Laura</text><text x="300" y="332" font-size="25" font-weight="500">ruft an</text></g><path d="M480 478 L556 520" stroke="#E9EFD9" stroke-width="16" stroke-linecap="round"/></svg>
+<figure><svg class="dial" viewBox="0 0 600 600" role="img" aria-label="Zeichnung: Frau Berger lacht am Telefon"><defs><clipPath id="Frau"><path d="M0 -40 H600 V300 A300 300 0 0 1 0 300 Z"/></clipPath></defs><circle cx="300" cy="300" r="296" fill="#3E5529"/><g class="turn"><circle cx="300" cy="300" r="268" fill="#58733A"/><g font-size="38" font-weight="700" fill="#1C2915" text-anchor="middle"><circle cx="396.2" cy="119.0" r="41" fill="#E9EFD9"/><text x="396.2" y="132.0">1</text><circle cx="298.2" cy="95.0" r="41" fill="#E9EFD9"/><text x="298.2" y="108.0">2</text><circle cx="200.6" cy="120.7" r="41" fill="#E9EFD9"/><text x="200.6" y="133.7">3</text><circle cx="127.1" cy="189.9" r="41" fill="#E9EFD9"/><text x="127.1" y="202.9">4</text><circle cx="95.5" cy="285.7" r="41" fill="#E9EFD9"/><text x="95.5" y="298.7">5</text><circle cx="113.5" cy="385.0" r="41" fill="#E9EFD9"/><text x="113.5" y="398.0">6</text><circle cx="176.6" cy="463.7" r="41" fill="#E9EFD9"/><text x="176.6" y="476.7">7</text><circle cx="269.7" cy="502.7" r="41" fill="#E9EFD9"/><text x="269.7" y="515.7">8</text><circle cx="370.1" cy="492.6" r="41" fill="#E9EFD9"/><text x="370.1" y="505.6">9</text><circle cx="453.5" cy="435.8" r="41" fill="#E9EFD9"/><text x="453.5" y="448.8">0</text></g></g><g clip-path="url(#Frau)"><g transform="translate(30 66) scale(.9)"><circle cx="300" cy="126" r="56" fill="#F7F7F2"/><path d="M184 300 C 160 170 230 130 300 130 C 372 130 440 170 416 300 C 410 350 190 350 184 300 Z" fill="#F7F7F2"/>
+<path d="M90 620 C 96 480 190 424 262 414 L 338 414 C 410 424 484 480 500 620 Z" fill="#C8452F"/>
+<rect x="262" y="350" width="76" height="90" rx="30" fill="#DDA883"/>
+<ellipse cx="300" cy="280" rx="98" ry="116" fill="#F2C9A8"/>
+<ellipse cx="237" cy="312" rx="21" ry="15" fill="#E99A80"/><ellipse cx="354" cy="312" rx="21" ry="15" fill="#E99A80"/>
+<g fill="none" stroke="#1C2915" stroke-width="7" stroke-linecap="round"><path d="M238 274 Q 256 254 274 274"/><path d="M322 274 Q 340 254 358 274"/></g>
+<path d="M297 282 Q 286 308 303 309" fill="none" stroke="#DDA883" stroke-width="7" stroke-linecap="round"/><path d="M250 412 Q 300 470 350 412 L 368 424 Q 300 520 232 424 Z" fill="#fff"/>
+<path d="M200 256 C 206 180 260 158 312 162 C 366 166 398 200 400 256 C 372 236 350 214 330 190 C 300 226 240 238 200 256 Z" fill="#F7F7F2"/>
+<g fill="none" stroke="#8A3322" stroke-width="5"><circle cx="256" cy="268" r="31"/><circle cx="340" cy="268" r="31"/><path d="M287 264 Q 298 256 309 264"/></g><path d="M254 326 Q 299 340 344 326 Q 338 376 299 376 Q 260 376 254 326 Z" fill="#6B1F1A"/><path d="M262 330 Q 299 342 336 330 L 333 341 Q 299 352 265 341 Z" fill="#fff"/>
+<g transform="translate(398 292) rotate(14)"><rect x="-17" y="-88" width="34" height="176" rx="17" fill="#1C2915"/><rect x="-46" y="-98" width="58" height="50" rx="18" fill="#1C2915"/><rect x="-46" y="48" width="58" height="50" rx="18" fill="#1C2915"/></g><path d="M418 620 C 500 560 500 430 440 356 L 392 384 C 420 450 404 520 340 600 Z" fill="#B23A26"/>
+<path d="M386 392 C 372 350 374 300 392 276 L 436 270 C 456 300 462 340 446 374 Z" fill="#F2C9A8"/>
+<g stroke="#DDA883" stroke-width="4" stroke-linecap="round" fill="none"><path d="M388 300 L 420 296"/><path d="M382 322 L 418 319"/><path d="M382 345 L 416 343"/></g></g></g></svg><blockquote>„Der Kuchen von gestern kam also gut an? Das ist ja wunderbar!“</blockquote><figcaption>Laura zu Frau Berger, nach 42 Minuten. Ein erfundenes Beispiel.</figcaption></figure>
 </div></header>
 <main>
 <section><div class="in two">
-<div><h2>So könnte ein Anruf klingen</h2><p>Das Gespräch ist ein erfundenes Beispiel. So locker soll Laura einmal klingen.</p></div>
+<div><h2>So könnte ein Anruf klingen</h2><p>Das Gespräch ist ein erfundenes Beispiel. So locker soll Laura einmal klingen.</p><p>Frau Berger backt gerade den Kuchen, um den es am nächsten Tag geht.</p></div>
 <dl class="talk">
 <div class="l"><dt>Laura</dt><dd>Guten Morgen, Frau Berger! Hier ist Laura, die KI am Telefon. Passt es gerade?</dd></div>
 <div><dt>Frau Berger</dt><dd>Ja, ja. Ich hab nur Mehl an den Händen.</dd></div>
 <div class="l"><dt>Laura</dt><dd>Oh, was wird es denn?</dd></div>
-<div><dt>Frau Berger</dt><dd>Vanillekipferl. Nach dem Rezept von meiner Mutter, da steht bei der Butter nur „genug“.</dd></div>
+<div><dt>Frau Berger</dt><dd>Marmorkuchen. Nach dem Rezept von meiner Mutter, da steht bei der Butter nur „genug“.</dd></div>
 <div class="l"><dt>Laura</dt><dd>Genug! Und wie viel ist das bei Ihnen?</dd></div>
-<div><dt>Frau Berger</dt><dd>Mehr, als mein Arzt wissen muss. So, jetzt muss das Blech rein.</dd></div>
+<div><dt>Frau Berger</dt><dd>Mehr, als mein Arzt wissen muss. So, jetzt muss er in den Ofen.</dd></div>
 <div class="l"><dt>Laura</dt><dd>Dann lege ich auf. Gutes Gelingen, Frau Berger!</dd></div>
 </dl>
+</div></section>
+<section class="kurz"><div class="in two">
+<div><svg class="herr" viewBox="0 0 600 600" role="img" aria-label="Zeichnung: Herr Krüger lacht am Telefon"><defs><clipPath id="Herr"><path d="M0 -40 H600 V300 A300 300 0 0 1 0 300 Z"/></clipPath></defs><circle cx="300" cy="300" r="296" fill="#3E5529"/><g ><circle cx="300" cy="300" r="268" fill="#58733A"/><g font-size="38" font-weight="700" fill="#1C2915" text-anchor="middle"><circle cx="396.2" cy="119.0" r="41" fill="#E9EFD9"/><text x="396.2" y="132.0">1</text><circle cx="298.2" cy="95.0" r="41" fill="#E9EFD9"/><text x="298.2" y="108.0">2</text><circle cx="200.6" cy="120.7" r="41" fill="#E9EFD9"/><text x="200.6" y="133.7">3</text><circle cx="127.1" cy="189.9" r="41" fill="#E9EFD9"/><text x="127.1" y="202.9">4</text><circle cx="95.5" cy="285.7" r="41" fill="#E9EFD9"/><text x="95.5" y="298.7">5</text><circle cx="113.5" cy="385.0" r="41" fill="#E9EFD9"/><text x="113.5" y="398.0">6</text><circle cx="176.6" cy="463.7" r="41" fill="#E9EFD9"/><text x="176.6" y="476.7">7</text><circle cx="269.7" cy="502.7" r="41" fill="#E9EFD9"/><text x="269.7" y="515.7">8</text><circle cx="370.1" cy="492.6" r="41" fill="#E9EFD9"/><text x="370.1" y="505.6">9</text><circle cx="453.5" cy="435.8" r="41" fill="#E9EFD9"/><text x="453.5" y="448.8">0</text></g></g><g clip-path="url(#Herr)"><g transform="translate(30 66) scale(.9)"><path d="M90 620 C 96 480 190 424 262 414 L 338 414 C 410 424 484 480 500 620 Z" fill="#2F5D7C"/>
+<ellipse cx="202" cy="288" rx="18" ry="28" fill="#CE9771"/><rect x="262" y="350" width="76" height="90" rx="30" fill="#CE9771"/>
+<ellipse cx="300" cy="280" rx="98" ry="116" fill="#E8B994"/>
+<ellipse cx="237" cy="312" rx="21" ry="15" fill="#DD8E72"/><ellipse cx="354" cy="312" rx="21" ry="15" fill="#DD8E72"/>
+<g fill="none" stroke="#1C2915" stroke-width="7" stroke-linecap="round"><path d="M238 274 Q 256 254 274 274"/><path d="M322 274 Q 340 254 358 274"/></g>
+<path d="M297 282 Q 286 308 303 309" fill="none" stroke="#CE9771" stroke-width="7" stroke-linecap="round"/>
+<path d="M200 292 C 184 250 190 214 212 204 C 214 236 214 262 210 292 Z" fill="#E4E5E0"/><path d="M400 292 C 416 250 410 214 388 204 C 386 236 386 262 390 292 Z" fill="#E4E5E0"/>
+<path d="M250 414 L 300 462 L 350 414 L 376 430 L 330 500 L 300 466 L 270 500 L 224 430 Z" fill="#DCE8EF"/>
+<g stroke="#E4E5E0" stroke-width="13" stroke-linecap="round" fill="none"><path d="M234 240 Q 254 226 276 238"/><path d="M322 238 Q 344 226 364 240"/></g>
+<path d="M254 326 Q 299 340 344 326 Q 338 376 299 376 Q 260 376 254 326 Z" fill="#6B1F1A"/><path d="M262 330 Q 299 342 336 330 L 333 341 Q 299 352 265 341 Z" fill="#fff"/><path d="M299 316 C 276 304 244 314 236 340 C 262 346 284 342 299 332 C 314 342 336 346 362 340 C 354 314 322 304 299 316 Z" fill="#E4E5E0"/>
+<g transform="translate(398 292) rotate(14)"><rect x="-17" y="-88" width="34" height="176" rx="17" fill="#1C2915"/><rect x="-46" y="-98" width="58" height="50" rx="18" fill="#1C2915"/><rect x="-46" y="48" width="58" height="50" rx="18" fill="#1C2915"/></g><path d="M418 620 C 500 560 500 430 440 356 L 392 384 C 420 450 404 520 340 600 Z" fill="#264E69"/>
+<path d="M386 392 C 372 350 374 300 392 276 L 436 270 C 456 300 462 340 446 374 Z" fill="#E8B994"/>
+<g stroke="#CE9771" stroke-width="4" stroke-linecap="round" fill="none"><path d="M388 300 L 420 296"/><path d="M382 322 L 418 319"/><path d="M382 345 L 416 343"/></g></g></g></svg></div>
+<div><h2>Herr Krüger mag es kürzer</h2><p>Nach sechs Minuten ist alles gesagt. Auch das ist ein erfundenes Beispiel.</p>
+<dl class="talk">
+<div class="l"><dt>Laura</dt><dd>Herr Krüger, hier ist Laura, die KI. Hält das Vogelhaus?</dd></div>
+<div><dt>Herr Krüger</dt><dd>Hält.</dd></div>
+<div class="l"><dt>Laura</dt><dd>Und, ist schon jemand eingezogen?</dd></div>
+<div><dt>Herr Krüger</dt><dd>Zwei Meisen. Die eine hat alles besichtigt wie eine Maklerin.</dd></div>
+<div class="l"><dt>Laura</dt><dd>Dann hat sie hoffentlich das Dach gelobt.</dd></div>
+<div><dt>Herr Krüger</dt><dd>Das Dach ist auch gut. So, bis morgen!</dd></div>
+</dl></div>
 </div></section>
 <section class="steps"><div class="in two">
 <div><h2>So läuft der Test</h2><p>Gesucht sind Erwachsene in Deutschland, deren Eltern gern telefonieren.</p></div>
