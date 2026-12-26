@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MYWIN | PVC pencere ve kapı sistemleri (tasarım önerisi)</title>
+<style>
+@font-face{font-family:'Hanken Grotesk Variable';font-weight:100 900;font-display:swap;src:url(fonts/f0.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:'Hanken Grotesk Variable';font-weight:100 900;font-display:swap;src:url(fonts/f1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Saira Variable';font-weight:100 900;font-stretch:50% 125%;font-display:swap;src:url(fonts/f2.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:'Saira Variable';font-weight:100 900;font-stretch:50% 125%;font-display:swap;src:url(fonts/f3.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+
+:root{--ink:#24282c;--grey:#5b6166;--line:#d3d8db;--pvc:#f2f4f5;--wall:#e4e8ea;--steel:#c9151d;--foil:#fbfbfa;--w:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 'Hanken Grotesk Variable',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:'Saira Variable','Hanken Grotesk Variable',sans-serif;font-stretch:112%;font-weight:600;line-height:1.1;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4vw,3.45rem)}
+h2{font-size:clamp(1.65rem,2.8vw,2.4rem)}
+h3{font-size:1.22rem;line-height:1.25;letter-spacing:0}
+p{margin:0;max-width:64ch;text-wrap:pretty}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1b6fb5;outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:clamp(20px,4vw,44px)}
+.sec{padding-block:clamp(60px,8vw,112px)}
+.lead{font-size:1.14rem;color:var(--grey)}
+.draft{background:#fff3c9;color:#4a3b00;font-size:.88rem;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;background:var(--steel);color:#fff;border:0;border-radius:3px;font-weight:600;text-decoration:none}
+.btn:hover{background:#a80f16}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.lnk{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:var(--steel)}
+.lnk:hover{color:var(--steel)}
+[hidden]{display:none!important}
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:30px;height:74px}
+.logo{display:block;color:#5f6266;padding:8px 0}
+.logo svg{display:block;height:25px;width:auto}
+nav{display:flex;gap:28px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--steel)}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;padding:10px 8px;color:var(--grey);font-weight:500}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bar .btn{min-height:44px;padding:8px 18px}
+.burger{display:none;background:none;border:1.5px solid var(--ink);border-radius:3px;padding:8px 14px;font-weight:600}
+/* hero */
+.hero{background:linear-gradient(180deg,#eceff0,var(--wall) 70%,#d8dddf)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.hero h2{margin-bottom:12px}
+.try{margin-top:24px;display:grid;gap:18px}
+.try fieldset{border:0;padding:0;margin:0;min-width:0}
+.try legend{padding:0;font-weight:600;margin-bottom:9px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:11px 4px;font-weight:600;border-right:1px solid var(--line);min-height:46px}
+.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline-offset:-4px}
+.sw{display:flex;flex-wrap:wrap;gap:7px}
+.sw button{width:32px;height:32px;border-radius:2px;border:1px solid rgba(0,0,0,.28);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+/* window */
+.win{perspective:1500px;padding-bottom:30px}
+.opening{position:relative;aspect-ratio:10/8;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 20px 34px -14px rgba(20,30,36,.5);transform-style:preserve-3d;cursor:pointer;background:#9cc0d6}
+.view,.fr{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sash{position:absolute;top:4.6%;bottom:4.6%;width:46.4%;transition:transform 1.05s cubic-bezier(.35,.05,.2,1);transform-style:preserve-3d}
+.sash.l{left:3.7%}.sash.r{right:3.7%;transform-origin:100% 50%}
+.sash i{position:absolute;inset:7.5%;background:linear-gradient(118deg,rgba(255,255,255,.34) 0 17%,rgba(255,255,255,.05) 17.3% 33%,rgba(255,255,255,.2) 33.3% 39%,rgba(255,255,255,.03) 39.3%)}
+.hinge .open.r{transform:rotateY(52deg)}
+.slide .sash{width:49%}
+.slide .sash.r{z-index:2;filter:drop-shadow(-4px 3px 5px rgba(0,0,0,.28))}
+.slide .open.r{transform:translateX(-84%)}
+.handle{position:absolute;left:2.1%;top:47%;width:3.2%;height:13%;border-radius:3px;background:linear-gradient(90deg,#f7f7f7,#b8bcbf);box-shadow:1px 2px 3px rgba(0,0,0,.45)}
+.slide .handle{left:2.4%;width:2.4%;height:17%;top:42%}
+.sill{height:20px;margin:0 -2.2%;background:linear-gradient(#fff,#e9ecee 60%,#bfc6ca);box-shadow:0 14px 18px -8px rgba(20,30,36,.35);position:relative}
+.cap{margin-top:24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.cap .btn{min-height:44px;padding:8px 20px}
+.foil{fill:var(--foil);transition:fill .35s}
+.grain{opacity:0;transition:opacity .35s}.oak .grain{opacity:.5}
+/* opening */
+.intro{position:relative;height:clamp(480px,45vw,78svh);overflow:hidden;background:#4d8fcb}
+.intro>img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.say{position:absolute;inset:0;color:#fff;background:radial-gradient(ellipse 74% 78% at 12% 18%,rgba(6,32,66,.84),rgba(6,32,66,.62) 45%,rgba(6,32,66,0) 100%);padding-top:clamp(30px,5.5vh,64px)}
+.say h1{font-size:clamp(2.5rem,4.9vw,5rem);line-height:1.02;max-width:15ch;letter-spacing:-.02em}
+.say p{font-size:clamp(1.08rem,1.5vw,1.35rem);margin:20px 0 26px;max-width:46ch}
+.btn.wh{background:#fff;color:var(--ink)}.btn.wh:hover{background:#dfe5e8}
+.view{object-fit:cover;object-position:70% 50%}
+.sash{transition:transform 1.05s cubic-bezier(.35,.05,.2,1),opacity .3s}.sash.l{transform-origin:0 50%}
+.vw{display:flex;flex-wrap:wrap;gap:6px 18px}
+.vw button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font-weight:500;color:var(--grey)}
+.vw button:hover{color:var(--ink)}.vw button[aria-pressed=true]{color:var(--ink);border-color:var(--steel)}
+/* world */
+.mos{display:grid;grid-template-columns:repeat(12,1fr);gap:44px 28px;margin-top:40px}
+.mos figure{margin:0}.mos figcaption{margin-top:14px;display:flex;align-items:center;gap:10px;font-weight:600}.mos figcaption span{font-weight:400;color:var(--grey)}
+.mos .ref{grid-column:1/-1}.mos .ref img.ph{width:100%;height:clamp(260px,43vw,560px);object-fit:cover;object-position:50% 40%}
+.mos .w{grid-column:span 3}
+.mos .opening{cursor:default}.mos .sill{height:12px}
+.fg{width:24px;height:18px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.16);flex:none}
+.flags{display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;padding:0;margin:26px 0 0;max-width:1080px}
+.flags li{display:flex;align-items:center;gap:9px}
+.vw button{display:flex;align-items:center;gap:7px}.vw .fg{width:20px;height:15px}
+.note{color:var(--grey);font-size:.95rem;margin-top:16px}
+/* plant */
+.aer{display:block;width:100%;height:clamp(340px,56vw,820px);object-fit:cover;object-position:50% 70%}
+.pl{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:44px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.trio figure{margin:0}.trio img{width:100%;aspect-ratio:3/2;object-fit:cover}.trio figcaption{color:var(--grey)}
+.gm img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gc{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0}.gc b{font-weight:600;font-size:1.2rem}.gc span{display:flex;gap:10px}.gc .btn{min-height:44px;padding:8px 18px}
+.gs{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}.gs button{padding:0;border:0;background:none;opacity:.6}.gs button:hover,.gs [aria-pressed=true]{opacity:1}.gs [aria-pressed=true]{outline:3px solid var(--steel)}.gs img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(min-width:981px){#cfg .wrap>div:last-child{width:100%;max-width:max(440px,calc((100vh - 270px)*1.25));justify-self:end}}
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cut{position:relative}
+.cut svg{position:absolute;inset:0;width:100%;height:100%}
+.cut circle{fill:#fff;stroke:var(--ink);stroke-width:2.5;transition:.2s}
+.cut circle.on{fill:var(--steel);stroke:#fff;stroke-width:4;r:15}
+.parts{margin:30px 0 0;border-top:1px solid var(--line)}
+.parts button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 0}
+.parts b{font-weight:600;font-size:1.08rem;display:block}
+.parts span{display:none;color:var(--grey);max-width:54ch;padding-top:4px}
+.parts [aria-expanded=true] b{color:var(--steel)}
+.parts [aria-expanded=true] span{display:block}
+/* systems */
+.pale{background:var(--pvc)}
+.sys{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:38px}
+.sys a{text-decoration:none;padding:0 22px 26px;border-right:1px solid var(--line);display:block}
+.sys a:first-child{padding-left:0}.sys a:last-child{border:0;padding-right:0}
+.sys .ph{height:230px;margin:22px 0;display:flex;align-items:center;justify-content:center}
+.sys img{max-height:100%;mix-blend-mode:multiply}
+.sys a:hover h3{color:var(--steel)}
+.sys p{color:var(--grey);font-size:1rem;margin-top:6px}
+.tw{overflow-x:auto;margin-top:40px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:15px 18px 15px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}
+tbody th{font-weight:500;color:var(--grey)}
+/* photo band */
+.band{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--ink);color:#fff}
+.band img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.band>div{padding:clamp(36px,5vw,80px);align-self:center}
+.band p{color:#d5dadd;margin:20px 0 26px}
+.who{border-top:2px solid var(--ink);margin-top:36px}
+.who a{display:grid;grid-template-columns:4fr 6fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.who a:hover h3,.who a:hover b{color:var(--steel)}
+.who p{color:var(--grey)}
+/* inner */
+.top{padding-block:clamp(44px,6vw,80px) 0}
+.top .lead{margin-top:16px}
+.crumb{font-size:.95rem;margin-bottom:20px;display:inline-block}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.shot{background:#fff;border:1px solid var(--line);padding:22px;display:flex;justify-content:center}
+.shot img{max-height:520px}
+dl{margin:28px 0;border-top:2px solid var(--ink)}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--grey)}dd{margin:0;font-weight:600;text-align:right}
+.feat{padding:0;margin:26px 0 0;list-style:none;display:grid;gap:14px}
+.feat li{padding-left:20px;position:relative;max-width:60ch}
+.feat li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--steel)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:18px 14px;margin-top:30px}
+.pal i{display:block;height:74px;border:1px solid rgba(0,0,0,.16);margin-bottom:7px}
+.pal span{font-size:.92rem;line-height:1.3;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+.prose p+p{margin-top:18px}
+.val{border-top:2px solid var(--ink)}
+.val div{padding:18px 0;border-bottom:1px solid var(--line)}
+.val p{color:var(--grey)}
+.docs{border-top:2px solid var(--ink);margin-top:36px}
+.docs>a,.docs>div{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.dr{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:32px}
+.dr figure{margin:0}.dr button{width:100%;height:290px;background:#fff;border:1px solid var(--line);padding:14px;display:flex;align-items:center;justify-content:center}
+.dr img{max-height:100%}.dr button:hover{border-color:var(--ink)}
+figcaption{margin-top:9px;font-weight:600}
+dialog{border:0;padding:20px;max-width:min(92vw,820px);max-height:94vh}
+dialog::backdrop{background:rgba(20,26,30,.75)}
+dialog img{max-height:76vh;margin:0 auto 14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form .full{grid-column:1/-1}
+label{font-weight:600;display:block}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1.5px solid #8b9398;border-radius:3px;background:#fff;font-weight:400}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.bad{border-color:var(--steel)!important;background:#fff5f5}
+.er{color:var(--steel);font-weight:500;font-size:.93rem;margin-top:5px}
+.chk{display:flex;gap:12px;font-weight:400;align-items:flex-start}
+.chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.cont{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px)}
+.ofs h3{margin-top:30px}.ofs h3:first-child{margin:0}.ofs p{color:var(--grey);margin-top:6px}
+.done{background:var(--pvc);padding:clamp(24px,4vw,44px);border-left:6px solid var(--steel)}
+footer{background:var(--ink);color:#d5dadd;font-size:.98rem}
+footer .g{display:grid;grid-template-columns:5fr 3fr 3fr;gap:40px;padding-block:60px 36px}
+footer .logo{color:#fff}footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-block;padding:5px 0}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.leg{border-top:1px solid #4a5157;padding-block:20px;display:flex;gap:26px;flex-wrap:wrap;font-size:.92rem}
+.leg span{margin-right:auto}
+@media(max-width:980px){
+ .burger{display:block;margin-left:auto}.bar{gap:14px}.bar>.btn{display:none}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 24px 20px}
+ nav.on{display:flex}nav a{padding:13px 0;font-size:1.1rem}
+ .hero .wrap,.anat,.band,.det,.two,.cont{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap>*{min-width:0}.hero .wrap>div:first-child{display:contents}.hero .wrap>div:last-child{order:1}.try{order:2;margin-top:0}.hero .wrap{gap:0}.hero .lead{margin-bottom:26px}.cap{margin:0 0 26px}
+ .sys{grid-template-columns:1fr 1fr}.sys a,.sys a:first-child,.sys a:last-child{padding:0 14px 24px;border-right:0;border-bottom:1px solid var(--line)}
+ .dr{grid-template-columns:1fr 1fr}
+ .who a{grid-template-columns:1fr;gap:6px}footer .g{grid-template-columns:1fr}
+}
+@media(max-width:560px){.mos{gap:30px 14px}.mos figcaption{flex-wrap:wrap;gap:4px 8px}.mos .sill{height:7px}.sys .ph{height:150px}.dr button{height:200px}form{grid-template-columns:1fr}.lang{margin-left:0}.logo svg{height:20px}.sw button{width:36px;height:36px}}
+@media(max-width:980px){.intro{height:clamp(600px,82svh,720px)}.intro>img{object-position:21% 50%}.say{background:linear-gradient(180deg,rgba(6,32,66,.8),rgba(6,32,66,.45) 45%,rgba(6,32,66,0) 68%)}.pl,.trio{grid-template-columns:1fr}.gs{grid-template-columns:repeat(7,1fr)}.mos .w{grid-column:span 6}.hero h2{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="draft" id="draft"></div>
+<header><div class="wrap bar"><a class="logo" href="#/" aria-label="MYWIN"></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="nav"></button>
+<nav id="nav"></nav>
+<div class="lang"><button data-l="0" lang="tr" aria-label="Türkçe">TR</button><button data-l="1" lang="en" aria-label="English">EN</button></div>
+<a class="btn" href="#/iletisim" id="hcta"></a></div></header>
+<main id="m" tabindex="-1" style="outline:0"></main>
+<footer id="f"></footer>
+<dialog id="dlg"><img alt="" id="dimg"><button class="btn alt" id="dcl"></button></dialog>
+<script>
+const IMG={"d624": "img/d624.webp", "fra": "img/fra.webp", "p624": "img/p624.webp", "d705": "img/d705.webp", "k12": "img/k12.webp", "ref": "img/ref.webp", "d863": "img/d863.webp", "k4": "img/k4.webp", "om2": "img/om2.webp", "bos": "img/bos.webp", "k14": "img/k14.webp", "k20": "img/k20.webp", "p863": "img/p863.webp", "k2": "img/k2.webp", "load": "img/load.webp", "d623": "img/d623.webp", "k16": "img/k16.webp", "k6": "img/k6.webp", "p705": "img/p705.webp", "lon": "img/lon.webp", "k26": "img/k26.webp", "k10": "img/k10.webp", "k22": "img/k22.webp", "aerial": "img/aerial.webp", "k24": "img/k24.webp", "k28": "img/k28.webp", "front": "img/front.webp", "k8": "img/k8.webp", "k18": "img/k18.webp"};
+const LOGO='<svg viewBox="91 201 827 144" fill="currentColor" aria-hidden="true"><path d="M91 201H271V345H236V231H200V302H165V231H127V345H91ZM285 201H333L378 249L424 201H472L397 284V345H361V284ZM485 201H521V314H555V243H591V314H625V201H661V345H485ZM689 201H725V345H689ZM753 201H918V345H882V231H788V345H753Z"/></svg>';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let G=0;const T=(a,b)=>G?b:a,P=a=>Array.isArray(a)?a[G]:a;
+const CAT='https://mywin.com.tr/downloads/katalog.pdf';
+const COL=[['Beyaz','#fbfbfa'],['Agate Grey','#b3b6b1'],['Signal Grey','#8b8f91'],['Grey 7155','#8a8d91'],['Slate Grey','#6f767d'],['Basalt Grey','#5f666b'],['Anthracite Grey','#4a4f54'],['Quartz Grey','#7a7d73'],['Umbra Grey','#5f5b55'],['Black Ulti-Matt','#161616'],['Sage','#8e927e'],['Ochre Yellow','#c79a33'],['Terracotta','#a55539'],['Sepia Brown','#6b4a37'],['Chocolate Brown','#4a2f22'],['Black Brown','#2a211d'],['Honey Oak','#a27435',1],['Cinnamon Oak','#885533',1],['Weissbach Eich','#7b5a3f',1],['Cayenne Oak','#784325',1],['Nutmeg Oak','#6b452d',1],['Coriander Oak','#6b5b41',1],['Chia Oak','#5e462e',1],['Amaranth Oak','#6c372e',1]];
+const cn=i=>i?COL[i][0]:T('Beyaz','White');
+const S={
+ 's-705':{n:'S-705',t:0,d:70,c:5,g:'4–32 mm',img:'p705',dr:'d705',k:['Kanatlı','Casement'],s:['En derin kasa, en çok odacık. Isı ve ses yalıtımının öne çıktığı projeler için.','The deepest frame with the most chambers, for projects where heat and sound insulation come first.'],
+  f:[['5 odacıklı, 70 mm derinlikte yapı ısı ve ses yalıtımını destekler.','A 5-chamber, 70 mm deep profile supports heat and sound insulation.'],['Damlalıklı kanat, suyu cephenin dışına yönlendirir.','The drip-edge sash directs water away from the façade.'],['Su tahliye ve havalandırma kanalları gizlidir, dışarıdan görünmez.','Drainage and ventilation channels are concealed from outside.'],['Galvanizli destek sacı profili rüzgâr yüküne karşı güçlendirir.','Galvanised steel reinforcement strengthens the profile against wind load.'],['Çift eğimli iç yüzey suyu toplar ve kolay temizlenir.','The double-sloped inner surface collects water and is easy to clean.']]},
+ 's-624':{n:'S-624',t:0,d:62,c:4,g:'4–32 mm',img:'p624',dr:'d624',k:['Kanatlı','Casement'],s:['Konut projeleri için dengeli kanatlı sistem.','A balanced casement system for residential projects.'],
+  f:[['Kasa ve kanatta 4 odacık bulunur.','Four chambers in both frame and sash.'],['27 kg/m² ağırlığa kadar cam taşır.','Carries glass up to 27 kg/m².'],['Elastomer contalar sızdırmazlık sağlar.','Elastomer gaskets provide the seal.'],['Güçlendirilmiş kanat, aksesuar montajını kolaylaştırır.','The reinforced sash makes hardware easier to fit.'],['Yuvarlatılmış köşeler kasa ve kanatta aynı çizgiyi korur.','Rounded edges keep one consistent line across frame and sash.']]},
+ 's-863':{n:'S-863',t:1,d:86,c:3,g:'4–32 mm',img:'p863',dr:'d863',k:['Sürme','Sliding'],s:['Balkon ve teras geçişleri için iki raylı sürme sistem.','A two-track sliding system for balconies and terraces.'],
+  f:[['Çift contalı sistem sürme kanatta sızdırmazlık sağlar.','A double gasket seals the sliding sash.'],['PVC ve alüminyum sineklik profili takılabilir.','Accepts PVC and aluminium insect-screen profiles.'],['Kilit iki taraftan kavrar.','The lock engages from both sides.'],['58’lik sürme serisiyle uyumludur.','Compatible with the 58 sliding series.'],['Su, kasa ve kanattaki eğimli yüzeylerden tahliye edilir.','Sloped surfaces in frame and sash drain the water.']]},
+ 's-623':{n:'S-623',t:1,d:62,c:3,g:'4–20 mm',img:'d623',dr:'d623',k:['Sürme','Sliding'],s:['Yer kazandıran, sade sürme sistem.','A simple, space-saving sliding system.'],
+  f:[['3 odacıklı, 62 mm derinlikte yapı.','A 3-chamber, 62 mm deep profile.'],['PVC ve alüminyum sineklik profili takılabilir.','Accepts PVC and aluminium insect-screen profiles.'],['Kilit iki taraftan kavrar.','The lock engages from both sides.'],['Galvanizli destek sacı profili güçlendirir.','Galvanised steel reinforcement strengthens the profile.'],['Su, eğimli yüzeylerden kontrollü tahliye edilir.','Sloped surfaces drain water in a controlled way.']]}};
+const st={sys:'s-705',col:6,open:false,vw:0,hall:0,role:'bayi'};
+const ROLE={bayi:['Bayilik ve ihracat','Dealership and export'],proje:['Mimari ve toplu proje','Architecture and developments'],ev:['Ev için pencere veya kapı','Windows or doors for a home'],servis:['Servis ve garanti','Service and warranty']};
+/* window drawing */
+function frame(w,h,t){const g=(x,y,W,H,v)=>`<rect class="grain" x="${x}" y="${y}" width="${W}" height="${H}" fill="url(#g${v})"/>`;
+ const b=[[`0,0 ${w},0 ${w-t},${t} ${t},${t}`,'#fff',.13],[`${w},0 ${w},${h} ${w-t},${h-t} ${w-t},${t}`,'#000',.09],[`0,${h} ${w},${h} ${w-t},${h-t} ${t},${h-t}`,'#000',.17],[`0,0 ${t},${t} ${t},${h-t} 0,${h}`,'#fff',.03]];
+ const id='c'+(frame.n=(frame.n||0)+1);
+ return `<svg class="fr" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs>${b.map((p,i)=>`<clipPath id="${id+i}"><polygon points="${p[0]}"/></clipPath>`).join('')}</defs>`+
+ b.map((p,i)=>`<g clip-path="url(#${id+i})"><polygon class="foil" points="${p[0]}"/>${g(0,0,w,h,i%2?'v':'h')}<polygon points="${p[0]}" fill="${p[1]}" opacity="${p[2]}"/></g>`).join('')+
+ `<path d="M0 0L${t} ${t}M${w} 0L${w-t} ${t}M0 ${h}L${t} ${h-t}M${w} ${h}L${w-t} ${h-t}" stroke="#000" stroke-opacity=".22"/><rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="none" stroke="#000" stroke-opacity=".25"/><rect x="${t*.62}" y="${t*.62}" width="${w-t*1.24}" height="${h-t*1.24}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/><rect x="${t}" y="${t}" width="${w-2*t}" height="${h-2*t}" fill="none" stroke="#111" stroke-opacity=".75" stroke-width="3"/></svg>`}
+const FL={"gr": "flags/gr.svg", "at": "flags/at.svg", "om": "flags/om.svg", "ae": "flags/ae.svg", "fr": "flags/fr.svg", "de": "flags/de.svg", "tr": "flags/tr.svg", "ge": "flags/ge.svg", "ch": "flags/ch.svg", "dz": "flags/dz.svg", "nl": "flags/nl.svg", "gb": "flags/gb.svg", "kw": "flags/kw.svg", "xk": "flags/xk.svg", "bg": "flags/bg.svg", "ro": "flags/ro.svg", "ma": "flags/ma.svg", "kktc": "flags/kktc.svg", "iq": "flags/iq.svg", "az": "flags/az.svg", "be": "flags/be.svg", "us": "flags/us.svg", "ly": "flags/ly.svg", "sa": "flags/sa.svg", "al": "flags/al.svg", "qa": "flags/qa.svg"};
+const fg=k=>`<img class="fg" src="${FL[k]}" alt="">`;
+/* first 7 have a source; the rest are placeholders until the real export list arrives */
+const EXP=[["us", ["ABD", "United States"]], ["gb", ["İngiltere", "United Kingdom"]], ["de", ["Almanya", "Germany"]], ["om", ["Umman", "Oman"]], ["kktc", ["Kuzey Kıbrıs", "Northern Cyprus"]], ["az", ["Azerbaycan", "Azerbaijan"]], ["ly", ["Libya", "Libya"]], ["iq", ["Irak", "Iraq"]], ["ge", ["Gürcistan", "Georgia"]], ["fr", ["Fransa", "France"]], ["nl", ["Hollanda", "Netherlands"]], ["be", ["Belçika", "Belgium"]], ["at", ["Avusturya", "Austria"]], ["ch", ["İsviçre", "Switzerland"]], ["bg", ["Bulgaristan", "Bulgaria"]], ["ro", ["Romanya", "Romania"]], ["gr", ["Yunanistan", "Greece"]], ["xk", ["Kosova", "Kosovo"]], ["al", ["Arnavutluk", "Albania"]], ["ae", ["BAE", "UAE"]], ["qa", ["Katar", "Qatar"]], ["sa", ["Suudi Arabistan", "Saudi Arabia"]], ["kw", ["Kuveyt", "Kuwait"]], ["ma", ["Fas", "Morocco"]], ["dz", ["Cezayir", "Algeria"]]];
+const VW=[['front',['Türkiye','Türkiye'],'tr'],['bos',['ABD','USA'],'us'],['lon',['İngiltere','UK'],'gb'],['fra',['Almanya','Germany'],'de'],['om2',['Umman','Oman'],'om']];
+const VIEW=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="gh" width="300" height="26" patternUnits="userSpaceOnUse"><path d="M0 5Q80 1 150 6T300 5M0 12Q60 16 160 11T300 12M0 20Q110 15 190 21T300 20" fill="none" stroke="#1d0f05" stroke-width="1.5"/></pattern>
+<pattern id="gv" width="26" height="300" patternUnits="userSpaceOnUse"><path d="M5 0Q1 80 6 150T5 300M12 0Q16 60 11 160T12 300M20 0Q15 110 21 190T20 300" fill="none" stroke="#1d0f05" stroke-width="1.5"/></pattern></defs></svg><img class="view" id="vimg" src="${IMG[VW[st.vw][0]]}" alt="">`;
+const win=()=>{const sl=S[st.sys].t;return `<div class="opening ${sl?'slide':'hinge'}" id="op">${VIEW()}${frame(1000,800,36)}<div class="sash l">${frame(464,726,sl?38:46)}<i></i></div><div class="sash r">${frame(464,726,sl?38:46)}<i></i><b class="handle"></b></div></div><div class="sill"></div>`};
+function paint(){const o=$('#op');if(!o)return;document.documentElement.style.setProperty('--foil',COL[st.col][1]);o.classList.toggle('oak',!!COL[st.col][2]);$('.sash.r',o).classList.toggle('open',st.open);
+ $$('#vw button').forEach((b,i)=>b.setAttribute('aria-pressed',i==st.vw));const im=$('#vimg');if(im.getAttribute('src')!=IMG[VW[st.vw][0]])im.src=IMG[VW[st.vw][0]];$$('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==st.sys));$$('#sw button').forEach((b,i)=>b.setAttribute('aria-pressed',i==st.col));
+ const s=S[st.sys];$('#now').textContent=`${s.n}, ${P(s.k).toLocaleLowerCase(T('tr','en'))}, ${cn(st.col)}`;$('#tog').textContent=st.open?T('Kanadı kapat','Close the sash'):T('Kanadı aç','Open the sash');$('#cl').textContent=T('Renk: ','Colour: ')+cn(st.col)}
+/* pages */
+const tile=k=>{const s=S[k];return `<a href="#/sistem/${k}"><div class="ph"><img src="${IMG[s.img]}" alt="${s.n} ${T('profil kesiti','profile section')}"></div><h3>${s.n}</h3><p>${P(s.k)}, ${s.d} mm, ${s.c} ${T('odacık','chambers')}</p></a>`};
+const table=()=>`<div class="tw"><table><thead><tr><th>${T('Sistem','System')}</th>${Object.values(S).map(s=>`<th>${s.n}</th>`).join('')}</tr></thead><tbody>${[[T('Açılım','Opening'),s=>P(s.k)],[T('Yapı derinliği','Profile depth'),s=>s.d+' mm'],[T('Odacık sayısı','Chambers'),s=>s.c],[T('Cam aralığı','Glazing range'),s=>s.g]].map(r=>`<tr><th scope="row">${r[0]}</th>${Object.values(S).map(s=>`<td>${r[1](s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const PART=[[475,650,['Galvanizli destek sacı','Galvanised steel reinforcement'],['Resimde kırmızı görünen parça. Profilin içinde durur, rüzgâr yükünü ve kanadın ağırlığını taşır.','The part shown in red. It sits inside the profile and carries wind load and the weight of the sash.']],[375,190,['Yalıtım camı','Insulating glass'],['S-705, 4 mm’den 32 mm’ye kadar cam aralığını kabul eder.','S-705 accepts glazing from 4 mm to 32 mm.']],[540,612,['Yalıtım odacıkları','Insulation chambers'],['Profilin içindeki ayrı hava boşlukları ısı geçişini yavaşlatır. S-705’te beş odacık vardır.','Separate air pockets inside the profile slow heat transfer. S-705 has five.']],[508,537,['Contalar','Gaskets'],['Kanat kapandığında rüzgârı ve suyu dışarıda tutar.','They keep wind and water out when the sash is closed.']]];
+const WHO=()=>`<div class="who">${[['bayi',T('Türkiye’de bayilik veya yurt dışına düzenli alım için.','For dealerships in Türkiye or regular export orders.')],['proje',T('Metraj, çizim ve özel ölçü gerektiren işler için.','For work that needs quantities, drawings and custom sizes.')],['ev',T('Eviniz için ürün ve size yakın satış noktası bilgisi.','Product advice and a point of sale near you.')],['servis',T('Kullandığınız ürünle ilgili destek için.','For help with a product you already use.')]].map(r=>`<a href="#/iletisim" data-role="${r[0]}"><h3>${P(ROLE[r[0]])}</h3><p>${r[1]}</p><b class="lnk">${T('Formu açın','Open the form')}</b></a>`).join('')}</div>`;
+const HALL=[["k2", ["Hammadde ve artık alanı", "Offcut area"]], ["k4", ["Cam balkon", "Glass balcony line"]], ["k6", ["Panjur", "Shutter line"]], ["k8", ["Granül girişi", "Granulate intake"]], ["k10", ["Destek sacı", "Steel reinforcement"]], ["k12", ["Profil deposu", "Profile storage"]], ["k14", ["Profil kaplama", "Profile lamination"]], ["k16", ["PVC profil üretimi", "PVC profile extrusion"]], ["k18", ["Yükleme hattı", "Loading line"]], ["k20", ["Sevkiyat kapısı", "Dispatch gate"]], ["k22", ["Aksesuar deposu", "Hardware store"]], ["k24", ["Pencere imalatı", "Window assembly"]], ["k26", ["Hazır pencereler", "Finished windows"]], ["k28", ["Çıkış kapısı", "Exit gate"]]];
+const trio=(...k)=>`<div class="trio">${k.map(x=>{const a=HALL.find(z=>z[0]==x);return `<figure><img src="${IMG[x]}" alt="" loading="lazy"><figcaption>${P(a[1])}</figcaption></figure>`}).join('')}</div>`;
+const gallery=()=>`<div class="gal" id="gal"><div class="gm"><img id="gi" src="${IMG[HALL[st.hall][0]]}" alt=""></div><div class="gc"><b id="gt" aria-live="polite">${P(HALL[st.hall][1])}</b><span><button class="btn alt" data-g="-1">${T('Önceki','Previous')}</button><button class="btn alt" data-g="1">${T('Sonraki','Next')}</button></span></div><div class="gs">${HALL.map((a,i)=>`<button data-gi="${i}" aria-label="${P(a[1])}" aria-pressed="${i==st.hall}"><img src="${IMG[a[0]]}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
+const mw=(img,c)=>`<div class="win" style="padding:0;--foil:${c}"><div class="opening hinge"><img class="view" style="object-position:50% 50%" src="${IMG[img]}" alt="">${frame(1000,800,36)}<div class="sash l">${frame(464,726,46)}<i></i></div><div class="sash r">${frame(464,726,46)}<i></i><b class="handle"></b></div></div><div class="sill"></div></div>`;
+const world=()=>`<section class="sec"><div class="wrap"><h2>${T('Boston’dan Maskat’a, 25 ülkede','From Boston to Muscat, in 25 countries')}</h2><p class="lead" style="margin-top:12px">${T('Her pazarın iklimi ve ölçüsü farklı. Üretimi gideceği yere göre planlıyoruz.','Every market has its own climate and dimensions. We plan production for where it is going.')}</p>
+ <ul class="flags" aria-label="${T('İhracat yaptığımız ülkelerden bazıları','Some of our export countries')}">${EXP.map(e=>`<li>${fg(e[0])}${P(e[1])}</li>`).join('')}</ul>
+ <div class="mos"><figure class="ref"><img class="ph" src="${IMG.ref}" alt="${T('Mywin Eco 70 mm pencereli çok katlı konut binası','Apartment building with Mywin Eco 70 mm windows')}"><figcaption>${fg('us')}${T('ABD','United States')} <span>${T('Konut binası, Mywin Eco 70 mm','Apartment building, Mywin Eco 70 mm')}</span></figcaption></figure>${[['bos','#161616','us','Boston','Black Ulti-Matt'],['lon','#fbfbfa','gb',['Londra','London'],['Beyaz','White']],['fra','#4a4f54','de','Frankfurt','Anthracite Grey'],['om2','#fbfbfa','om',['Maskat','Muscat'],['Beyaz','White']]].map(m=>`<figure class="w">${mw(m[0],m[1])}<figcaption>${fg(m[2])}${P(m[3])} <span>${P(m[4])}</span></figcaption></figure>`).join('')}</div></div></section>`;
+const PG={
+ '':()=>[T('PVC pencere ve kapı sistemleri','PVC window and door systems'),`<section class="intro"><img src="${IMG.front}" alt="${T('MYWIN’in Kayseri’deki fabrikası, havadan görünüm','MYWIN plant in Kayseri, aerial view')}">
+ <div class="say"><div class="wrap"><h1>${T('Kayseri’den dünyaya açılan pencere','A window to the world, made in Kayseri')}</h1><p>${T('1997’den beri PVC pencere ve kapı sistemleri üretiyor, 25 ülkeye gönderiyoruz.','We have made PVC window and door systems since 1997 and ship them to 25 countries.')}</p><div class="cta"><button class="btn" id="godown">${T('Pencerenizi seçin','Choose your window')}</button><a class="btn wh" href="#/kurumsal">${T('Fabrikayı tanıyın','See the plant')}</a></div></div></div></section>
+ <section class="hero" id="cfg"><div class="wrap"><div><div><h2>${T('Pencerenizi seçin','Choose your window')}</h2><p class="lead">${T('Sistemi ve rengi değiştirin, kanadı açın. Beğendiğiniz haliyle teklif isteyin.','Change the system and colour, open the sash, then request a quote for exactly what you see.')}</p></div>
+ <div class="try"><fieldset><legend>${T('Sistem','System')}</legend><div class="seg" id="seg">${Object.keys(S).map(k=>`<button data-s="${k}">${S[k].n}</button>`).join('')}</div></fieldset>
+ <fieldset><legend id="cl"></legend><div class="sw" id="sw">${COL.map((c,i)=>`<button data-c="${i}" style="background:${c[1]}" aria-label="${cn(i)}" title="${cn(i)}"></button>`).join('')}</div></fieldset>
+ <fieldset><legend>${T('Pencerenin dışı','Outside the window')}</legend><div class="vw" id="vw">${VW.map((v,i)=>`<button data-v="${i}">${fg(v[2])}${P(v[1])}</button>`).join('')}</div></fieldset>
+ <div class="cta"><a class="btn" href="#/iletisim" data-role="ev">${T('Bu pencere için teklif isteyin','Request a quote for this window')}</a></div></div></div>
+ <div><div class="win" id="win">${win()}</div><div class="cap"><span id="now" aria-live="polite"></span><button class="btn alt" id="tog"></button></div></div></div></section>
+ ${world()}
+ <section class="sec"><div class="wrap anat"><div class="cut"><img src="${IMG.p705}" alt="${T('S-705 profil kesiti','S-705 profile section')}"><svg viewBox="0 0 720 720" aria-hidden="true">${PART.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" class="${i?'':'on'}"/>`).join('')}</svg></div>
+ <div><h2>${T('Bir pencereyi ayakta tutan, görünmeyen kısmıdır','What holds a window up is the part you don’t see')}</h2><div class="parts" id="parts">${PART.map((p,i)=>`<button aria-expanded="${!i}"><b>${P(p[2])}</b><span>${P(p[3])}</span></button>`).join('')}</div></div></div></section>
+ <section class="sec pale"><div class="wrap"><h2>${T('Dört profil sistemi','Four profile systems')}</h2><div class="sys">${Object.keys(S).map(tile).join('')}</div><p style="margin-top:32px"><a class="lnk" href="#/sistemler">${T('Sistemleri karşılaştırın','Compare the systems')}</a></p></div></section>
+ <img class="aer" src="${IMG.aerial}" alt="${T('Mimar Sinan OSB’deki tesisin havadan görünümü','Aerial view of the plant in the Mimar Sinan industrial zone')}">
+ <section class="sec"><div class="wrap"><div class="pl"><h2>${T('Üretimden yüklemeye aynı tesiste','Production to loading on one site')}</h2><div><p>${T('Kapı ve pencere sistemlerini Kayseri Mimar Sinan Organize Sanayi Bölgesi’ndeki kendi tesisimizde üretiyor, tırlara burada yüklüyoruz. Standart ölçülerin yanında projeye özel çalışıyoruz.','We make door and window systems at our own site in Kayseri’s Mimar Sinan industrial zone and load the trucks right here. Alongside standard sizes we work to project specifications.')}</p><p style="margin-top:16px"><a class="lnk" href="#/kurumsal">${T('Fabrikayı ve şirketi tanıyın','See the plant and the company')}</a></p></div></div>${trio('k24','k12','k26')}</div></section>
+ <section class="sec"><div class="wrap"><h2>${T('Size doğru ekip dönsün','Reach the right team')}</h2>${WHO()}</div></section>`],
+ sistemler:()=>[T('Sistemler','Systems'),`<div class="wrap top"><h1>${T('Pencere ve kapı sistemleri','Window and door systems')}</h1><p class="lead">${T('İki kanatlı, iki sürme sistem. Ölçüleri yan yana görün, ayrıntı için sistemi açın.','Two casement and two sliding systems. Compare the dimensions, then open a system for details.')}</p><div class="sys">${Object.keys(S).map(tile).join('')}</div>${table()}</div>
+ <section class="sec"><div class="wrap"><h2>${T('Renkler','Colours')}</h2><p class="lead" style="margin-top:12px">${T('Ekrandaki tonlar yaklaşıktır. Sipariş öncesinde numune isteyin.','On-screen tones are approximate. Ask for a sample before ordering.')}</p>${pal()}</div></section>`],
+ sistem:k=>{const s=S[k];return [s.n+' '+P(s.k),`<div class="wrap top"><a class="crumb lnk" href="#/sistemler">${T('Tüm sistemler','All systems')}</a><div class="det"><div class="shot"><img src="${IMG[s.img]}" alt="${s.n} ${T('profil kesiti','profile section')}"></div><div><h1>${s.n}</h1><p class="lead" style="margin-top:14px">${P(s.s)}</p><dl>${[[T('Açılım','Opening'),P(s.k)],[T('Yapı derinliği','Profile depth'),s.d+' mm'],[T('Odacık sayısı','Chambers'),s.c],[T('Cam aralığı','Glazing range'),s.g],[T('Malzeme','Material'),T('PVC, galvanizli destek sacı','PVC with galvanised steel')]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><div class="cta"><a class="btn" href="#/iletisim" data-sys="${k}" data-role="proje">${s.n} ${T('için teklif isteyin','quote request')}</a><a class="btn alt" href="#/" data-sys="${k}">${T('Renkleri deneyin','Try the colours')}</a></div></div></div></div>
+ <section class="sec"><div class="wrap two"><div><h2>${T('Özellikler','Features')}</h2><ul class="feat">${s.f.map(x=>`<li>${P(x)}</li>`).join('')}</ul></div><div>${s.img==s.dr?`<h2>${T('Teknik dosya','Technical file')}</h2><p style="margin:20px 0" class="lead">${T('Kesit çizimi yukarıda. Tüm sistemlerin çizimleri tek katalogda.','The section drawing is above. All system drawings are in one catalogue.')}</p>`:`<h2>${T('Kesit çizimi','Section drawing')}</h2><div class="dr" style="grid-template-columns:1fr"><button data-img="${s.dr}" style="height:420px" aria-label="${T('Çizimi büyütün','Enlarge drawing')}"><img src="${IMG[s.dr]}" alt="${s.n} ${T('kesit çizimi, ölçüler mm','section drawing, dimensions in mm')}"></button></div>`}<p style="margin-top:18px"><a class="lnk" href="${CAT}" target="_blank" rel="noopener">${T('Kataloğu açın (PDF, 33 MB)','Open the catalogue (PDF, 33 MB)')}</a></p></div></div></section>`]},
+ kurumsal:()=>[T('Fabrika ve şirket','Plant and company'),`<div class="wrap top"><h1>${T('1997’den beri Kayseri’de üretiyoruz','Manufacturing in Kayseri since 1997')}</h1></div><img class="aer" style="margin-top:40px" src="${IMG.aerial}" alt="${T('Kayseri’deki tesisin havadan görünümü','Aerial view of the Kayseri plant')}">
+ <section class="sec"><div class="wrap two"><div class="prose"><h2 style="margin-bottom:22px">${T('Ne yapıyoruz','What we do')}</h2><p>${T('Kapı ve pencere sistemlerini 20.000 m²’lik tesisimizde üretiyoruz. Standart ölçülerin yanında projeye özel ölçülerde çalışıyoruz.','We make door and window systems at our 20,000 m² plant. Alongside standard sizes we work to project-specific dimensions.')}</p><p>${T('25 ülkeye ihracat yapıyoruz. Kayseri’deki merkezimize ek olarak İstanbul’da bölge müdürlüğümüz, ABD’de Mywin USA LLC var.','We export to 25 countries. Besides our Kayseri head office we have a regional office in İstanbul and Mywin USA LLC in the United States.')}</p><p>${T('REHAU ve Albert Genau bayisiyiz.','We are a dealer for REHAU and Albert Genau.')}</p></div>
+ <div class="val">${[[T('Kalite','Quality'),T('Üretimin her aşamasında kontrol ederiz.','We check at every stage of production.')],[T('Özel ölçü','Custom sizes'),T('Projenin ölçüsüne göre üretiriz.','We produce to the dimensions of the project.')],[T('Uzun ömür','Long service life'),T('Dayanıklı ve bakımı kolay ürünler yaparız.','We make durable products that are easy to maintain.')],[T('Süreklilik','Continuity'),T('Satıştan sonra da ulaşılabilir kalırız.','We stay reachable after the sale.')]].map(v=>`<div><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('')}</div></div></section>
+ <div class="wrap" style="padding-bottom:clamp(60px,8vw,112px)"><h2 style="margin-bottom:26px">${T('Fabrikanın içi','Inside the plant')}</h2>${gallery()}</div><section class="band"><div><h2>${T('Fabrikayı yerinde görün','Visit the plant')}</h2><p>${T('Bayi, mimar ve proje ekiplerini Kayseri’de ağırlıyoruz. Üretim hattını ve ürünleri birlikte gezelim.','We welcome dealers, architects and project teams in Kayseri. Tour the line and the products with us.')}</p><a class="btn" href="#/iletisim" data-role="bayi">${T('Ziyaret planlayın','Plan a visit')}</a></div><img src="${IMG.load}" alt=""></section>
+ <section class="sec"><div class="wrap two"><div><h2>${T('Misyonumuz','Mission')}</h2><p class="lead" style="margin-top:16px">${T('Kaliteden ödün vermeden dayanıklı, estetik ve yüksek performanslı kapı ve pencere sistemleri üretmek.','To make durable, well-designed, high-performance door and window systems without compromising on quality.')}</p></div><div><h2>${T('Vizyonumuz','Vision')}</h2><p class="lead" style="margin-top:16px">${T('Türkiye’de ve dünyada kapı ve pencere denince ilk akla gelen markalardan biri olmak.','To be among the first names that come to mind for doors and windows, in Türkiye and abroad.')}</p></div></div></section>`],
+ dokumanlar:()=>[T('Teknik dokümanlar','Technical documents'),`<div class="wrap top"><h1>${T('Teknik dokümanlar','Technical documents')}</h1><p class="lead">${T('Mimarlar, uygulayıcılar ve bayiler için katalog ve kesit çizimleri.','Catalogue and section drawings for architects, installers and dealers.')}</p><div class="docs"><div><div><h3>${T('MYWIN teknik kataloğu','MYWIN technical catalogue')}</h3><p>${T('Bütün sistemler ve teknik çizimler. PDF, 33 MB.','All systems and technical drawings. PDF, 33 MB.')}</p></div><a class="btn alt" href="${CAT}" target="_blank" rel="noopener">${T('Kataloğu açın','Open the catalogue')}</a></div></div></div>
+ <section class="sec"><div class="wrap"><h2>${T('Kesit çizimleri','Section drawings')}</h2><p style="margin-top:10px" class="lead">${T('Büyütmek için çizime tıklayın. Ölçüler mm cinsindendir.','Select a drawing to enlarge it. Dimensions in mm.')}</p><div class="dr">${Object.values(S).map(s=>`<figure><button data-img="${s.dr}" aria-label="${s.n} ${T('çizimini büyütün','enlarge drawing')}"><img src="${IMG[s.dr]}" alt=""></button><figcaption>${s.n}</figcaption></figure>`).join('')}</div></div></section>`],
+ iletisim:()=>[T('Teklif ve iletişim','Quotes and contact'),`<div class="wrap top"><h1>${T('Teklif ve iletişim','Quotes and contact')}</h1><p class="lead">${T('Talebinizin türünü seçin, form ilgili ekibe gitsin.','Choose the type of request so the form goes to the right team.')}</p></div><section class="sec" style="padding-top:44px"><div class="wrap cont"><div id="fbox">${form()}</div><aside class="ofs"><h3>${T('Telefon','Phone')}</h3><p><a href="tel:4443822">444 38 22</a><br>${T('Türkiye içinden','Calls within Türkiye')}</p><h3>${T('E-posta','Email')}</h3><p><a href="mailto:info@mywin.com">info@mywin.com</a></p><h3>${T('Çalışma saatleri','Office hours')}</h3><p>${T('Pazartesi–cuma 09.00–18.00<br>Cumartesi 09.00–13.00','Monday to Friday 09:00–18:00<br>Saturday 09:00–13:00<br>(Türkiye time, UTC+3)')}</p><h3>${T('Genel merkez ve fabrika','Head office and plant')}</h3><p>Mimar Sinan OSB, 7. Cadde No: 6<br>38165 Melikgazi / Kayseri<br><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mywin+Pvc+Pencere+Kayseri">${T('Haritada açın','Open in Maps')}</a></p><h3>${T('Marmara Bölge Müdürlüğü','Marmara regional office')}</h3><p>Yenişehir Mah. Viyana Sok. No: 22<br>Ataşehir / İstanbul<br><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yenişehir+Viyana+Sokak+22+Ataşehir+İstanbul">${T('Haritada açın','Open in Maps')}</a></p><h3>${T('ABD','United States')}</h3><p>Mywin USA LLC<br>Massachusetts</p></aside></div></section>`],
+ kvkk:()=>[T('KVKK aydınlatma metni','Privacy notice'),`<div class="wrap top sec prose"><h1 style="margin-bottom:24px">${T('KVKK aydınlatma metni','Privacy notice')}</h1><p>${T('Bu sayfa taslaktır. Yayından önce şirketin hukuk danışmanının onayladığı metin buraya gelmelidir: veri sorumlusunun unvanı, toplanan bilgiler, işleme amacı ve hukuki sebebi, aktarım yapılan taraflar, saklama süresi ve başvuru yolu.','This page is a draft. Before launch it needs text approved by the company’s legal counsel: the data controller’s name, the data collected, purpose and legal basis, recipients, retention period and how to make a request.')}</p></div>`]
+};
+function pal(){return `<div class="pal">${COL.map((c,i)=>`<div><i style="background:${c[2]?`repeating-linear-gradient(94deg,transparent 0 7px,rgba(25,12,3,.2) 7px 8px,transparent 8px 13px,rgba(25,12,3,.13) 13px 15px),`:''}${c[1]}"></i><span>${cn(i)}</span></div>`).join('')}</div>`}
+function form(){const o=(v,t,s)=>`<option value="${v}"${v==s?' selected':''}>${t}</option>`;return `<form id="q" novalidate><label class="full">${T('Talep türü','Type of request')}<select name="role">${Object.keys(ROLE).map(k=>o(k,P(ROLE[k]),st.role)).join('')}</select></label>
+ <label data-p>${T('Sistem','System')}<select name="sys">${o('',T('Emin değilim, önerin','Not sure, please advise'),'x')}${Object.keys(S).map(k=>o(k,S[k].n+', '+P(S[k].k),st.sys)).join('')}</select></label><label data-p>${T('Renk','Colour')}<select name="col">${COL.map((c,i)=>o(i,cn(i),st.col)).join('')}</select></label>
+ <label>${T('Ad soyad','Full name')}<input name="ad" autocomplete="name"></label><label>${T('Şirket (varsa)','Company (if any)')}<input name="co" autocomplete="organization"></label>
+ <label>${T('E-posta','Email')}<input name="em" type="email" autocomplete="email"></label><label>${T('Telefon (isteğe bağlı)','Phone (optional)')}<input name="tel" type="tel" autocomplete="tel"></label>
+ <label class="full">${T('İl veya ülke','City or country')}<input name="yer"></label>
+ <label class="full"><span id="ml"></span><textarea name="msg" rows="5"></textarea></label>
+ <div class="full"><label class="chk"><input type="checkbox" name="kv"><span><a class="lnk" href="#/kvkk">${T('KVKK aydınlatma metnini','the privacy notice')}</a> ${T('okudum.','– I have read it.')}</span></label></div>
+ <div class="full"><button class="btn">${T('Talebi gönderin','Send request')}</button></div></form>`}
+function bindForm(){const f=$('#q');if(!f)return;const r=()=>{const v=f.role.value;st.role=v;$$('[data-p]',f).forEach(e=>e.hidden=v=='servis'||v=='bayi');$('#ml').textContent={bayi:T('Pazarınız ve aylık ihtiyacınız','Your market and monthly volume'),proje:T('Adet, ölçüler ve teslim tarihi','Quantities, dimensions and delivery date'),ev:T('Kaç pencere veya kapı, yaklaşık ölçüleri','How many windows or doors, approximate sizes'),servis:T('Ürün ve sorun','The product and the problem')}[v]};f.role.onchange=r;r();
+ f.onsubmit=e=>{e.preventDefault();$$('.er',f).forEach(x=>x.remove());$$('.bad',f).forEach(x=>x.classList.remove('bad'));let first;const bad=(n,t)=>{const i=f[n];i.classList.add('bad');const d=document.createElement('div');d.className='er';d.id='e-'+n;d.textContent=t;i.setAttribute('aria-describedby',d.id);i.closest('label').after?(n=='kv'?i.closest('label').after(d):i.closest('label').append(d)):0;first=first||i};
+  if(!f.ad.value.trim())bad('ad',T('Adınızı yazın.','Enter your name.'));if(!/^\S+@\S+\.\S+$/.test(f.em.value))bad('em',T('E-postayı ad@ornek.com biçiminde yazın.','Enter an email like name@example.com.'));if(!f.msg.value.trim())bad('msg',T('Kısaca ne gerektiğini yazın.','Tell us briefly what you need.'));if(!f.kv.checked)bad('kv',T('Devam etmek için metni okuduğunuzu işaretleyin.','Confirm that you have read the notice.'));
+  if(first)return first.focus();const x=document.createElement('div');x.className='done';x.tabIndex=-1;x.innerHTML=`<h2>${T('Form çalışıyor, ama bu bir taslak','The form works, but this is a draft')}</h2><p style="margin:14px 0">${T('Hiçbir yere gönderim yapılmadı. Yayında bu talep aşağıdaki ekibe düşer ve göndericiye bir talep numarası gider:','Nothing was sent. On the live site this request would go to the team below and the sender would get a reference number:')}</p><p><b></b></p><p style="margin-top:22px"><button class="btn alt">${T('Forma dönün','Back to the form')}</button></p>`;
+  $('b',x).textContent=P(ROLE[f.role.value])+(['ev','proje'].includes(f.role.value)&&f.sys.value?`, ${S[f.sys.value].n}, ${cn(+f.col.value)}`:'');f.replaceWith(x);x.focus();$('button',x).onclick=()=>{x.replaceWith(f)}}}
+function chrome(k){document.documentElement.lang=T('tr','en');$('#draft').textContent=T('Tasarım önerisi, MYWIN’in resmî sitesi değildir. Ülke listesi ve bazı görseller örnektir, form gönderim yapmaz.','Design proposal, not the official MYWIN website. The country list and some images are examples; the form does not send anything.');
+ $('#nav').innerHTML=[['sistemler',T('Sistemler','Systems')],['kurumsal',T('Fabrika ve şirket','Plant and company')],['dokumanlar',T('Teknik dokümanlar','Technical documents')],['iletisim',T('İletişim','Contact')]].map(n=>`<a href="#/${n[0]}"${n[0]==k||(k=='sistem'&&n[0]=='sistemler')?' aria-current="page"':''}>${n[1]}</a>`).join('');
+ $('#hcta').textContent=T('Teklif isteyin','Request a quote');$('#burger').textContent=T('Menü','Menu');$('#dcl').textContent=T('Kapatın','Close');$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==G));
+ $('#f').innerHTML=`<div class="wrap"><div class="g"><div><a class="logo" href="#/" aria-label="MYWIN">${LOGO}</a><p style="margin-top:16px">${T('PVC pencere ve kapı sistemleri','PVC window and door systems')}<br>Mimar Sinan OSB, 7. Cadde No: 6<br>38165 Melikgazi / Kayseri</p></div><ul>${Object.keys(S).map(x=>`<li><a href="#/sistem/${x}">${S[x].n}, ${P(S[x].k)}</a></li>`).join('')}</ul><ul><li><a href="tel:4443822">444 38 22</a></li><li><a href="mailto:info@mywin.com">info@mywin.com</a></li><li><a href="${CAT}" target="_blank" rel="noopener">${T('Katalog (PDF)','Catalogue (PDF)')}</a></li></ul></div><div class="leg"><span>© 2026 MYWIN</span><a href="#/kvkk">${T('KVKK aydınlatma metni','Privacy notice')}</a></div></div>`}
+function go(keep){let [,k='',a]=location.hash.split('/');if(!PG[k]||(k=='sistem'&&!S[a]))k='';const [t,h]=PG[k](a);document.title=t+' | MYWIN';$('#m').innerHTML=h;chrome(k);$('#nav').classList.remove('on');$('#burger').setAttribute('aria-expanded',false);bindForm();paint();if(!keep){scrollTo({top:0,behavior:'instant'})}}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-role]'))st.role=b.dataset.role;if(b=q('[data-sys]'))st.sys=b.dataset.sys;
+ if(b=q('#seg button')){const ch=S[b.dataset.s].t!=S[st.sys].t;st.sys=b.dataset.s;if(ch){st.open=false;$('#win').innerHTML=win()}paint()}
+ if(b=q('#sw button')){st.col=+b.dataset.c;paint()}
+ if(b=q('[data-g],[data-gi]')){const n=HALL.length;st.hall=b.dataset.gi?+b.dataset.gi:(st.hall+ +b.dataset.g+n)%n;$('#gi').src=IMG[HALL[st.hall][0]];$('#gt').textContent=P(HALL[st.hall][1]);$$('.gs button').forEach((x,i)=>x.setAttribute('aria-pressed',i==st.hall))}
+ if(b=q('#vw button')){st.vw=+b.dataset.v;paint()}
+ if(q('#godown'))scrollTo({top:$('#cfg').offsetTop-74,behavior:'smooth'});
+ if(q('#tog')||q('#op')){st.open=!st.open;paint()}
+ if(b=q('#parts button')){$$('#parts button').forEach((x,i)=>{const on=x==b;x.setAttribute('aria-expanded',on);$$('.cut circle')[i].classList.toggle('on',on)})}
+ if(b=q('.lang button')){G=+b.dataset.l;try{localStorage.mywinLang=G}catch(_){}go(1)}
+ if(q('#burger')){const o=$('#nav').classList.toggle('on');$('#burger').setAttribute('aria-expanded',o)}
+ if(b=q('[data-img]')){$('#dimg').src=IMG[b.dataset.img];$('#dlg').showModal()}
+ if(q('#dcl')||e.target.id=='dlg')$('#dlg').close();
+ if((b=q('a[href^="#/"]'))&&b.getAttribute('href')==location.hash)go()});
+addEventListener('hashchange',()=>go());
+$('header .logo').innerHTML=LOGO;try{G=+localStorage.mywinLang||0}catch(_){}
+go();
+</script>
+</body></html>
